@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>LRQ 00 Reference - Sample Drive Bases v1.14</title>
+<title>LRQ 00 Reference - Sample Drive Bases v1.14.1</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: two-step workbench — step 1 top view, step 2 side view; controls, scale drawing, readouts, notes */
@@ -109,7 +109,7 @@ button.fix{border-color:var(--accent);color:var(--accent);font-weight:500}
 
 <div class="wrap">
 <header>
-  <div class="code">LRQ 00 · REFERENCE · v1.14</div>
+  <div class="code">LRQ 00 · REFERENCE · v1.14.1</div>
   <h1>Sample drive bases</h1>
   <p>Work through the steps on the right. The page starts blank; each part appears in the drawing when you choose it, and the drawing keeps the whole robot. Step 1: lay out the drive base. Step 2: set casters, deck, and motor mount. Step 3: add the front sensors. Step 4: add a second level on standoffs or a printed perimeter wall, and place the battery, switch, and power module. Step 5: place the Teensy, motor drivers, IMU, mux, and color sensors. Step 6: check tipping and drive-wheel grip on a 25° ramp. Switch between top and side views at any time. Drawn to scale with Pololu 25D or 20D gearmotors.</p>
 </header>
@@ -306,7 +306,7 @@ button.fix{border-color:var(--accent);color:var(--accent);font-weight:500}
     <li>VL53L4CD: 18° field of view (ST). The board is not chosen yet; it is drawn at the size of Pololu carrier #3692 (12.7 × 17.8 × 2.2 mm) as an example. Side spots are drawn 30 mm behind the front edge.</li>
     <li>Step 3 checks are footprint checks from above plus the heights shown. Wires, headers, and sensor mounts are not drawn.</li>
     <li>Center of balance (⊕) is the weighted average of the parts drawn so far: motor #4805 101 g (Pololu), 70 × 8 mm wheel 14.2 g with tire (Pololu, 0.5 oz), hub #1081 3.2 g, bracket #2676 8.5 g, motor #3701 44 g, casters #955 29.8 g, #952 2.0 g, #950 0.85 g (Pololu, 1.05/0.07/0.03 oz), QTRX-MD-08A 3.1 g, OpenMV RT1062 20 g, VL53L8CX carrier 0.7 g, VL53L4CD carrier 0.5 g. Estimates: other wheel sizes scaled from the 70 × 8 mm wheel by diameter squared and width; printed mounts 15.7 g (25D) and 9.7 g (20D) from the STL volume at solid PLA (1.24 g/cm³), so a print with infill weighs less; deck densities acrylic 1.19 and 3D-printed 0.75 g/cm³ (typical values; a print depends on its infill). Each part counts at its own center. The battery, Teensy, motor drivers, and regulators are not placed yet, so the point will move when steps 4 and 5 add them.</li>
-    <li>Perimeter wall (Step 4, from the Vortex build): a printed wall 7 mm thick that follows the body outline and holds the second level, instead of four standoffs. Height is picked in 5 mm steps from 15 mm, because each face has an insert pocket. Pockets match the Vortex spec for Ruthex M3 tall inserts (5.7 mm long): a Ø4.0 bore 6.2 mm deep behind a 0.5 mm chamfer (Ø5.0 to Ø4.0), on both the bottom and top faces, at most about 50 mm apart along the wall. The base deck and second level get Ø3.4 mm clearance holes at the same spots; screws come up through the deck and down through the second level. The wall arches over each wheel opening, and over each motor mount when the wheels are outside and the motors sit above the deck, with 2 mm clearance; arches are drawn square-topped. A wall too short to keep 3 mm above an arch has a gap there instead, so it prints in pieces. The wall also leaves a gap for the control panel or an edge-mounted power switch. Weight uses 0.75 g/cm³, a typical infill value. Print files: the wall as STL, the deck outline as DXF (outline, wheel openings, and wall screw holes on separate layers, millimetres), and each plate as STL. The plate files hold only the outline, wheel openings, and wall screw holes; add the holes for mounts, casters, and boards in your CAD program. Check every file in a slicer or laser program before cutting.</li>
+    <li>Perimeter wall (Step 4, from the Vortex build): a printed wall 7 mm thick that follows the body outline and holds the second level, instead of four standoffs. Height is picked in 5 mm steps from 15 mm, because each face has an insert pocket. Pockets match the Vortex spec for Ruthex M3 tall inserts (5.7 mm long): a Ø4.0 bore 6.2 mm deep behind a 0.5 mm chamfer (Ø5.0 to Ø4.0), on both the bottom and top faces, at most about 50 mm apart along the wall. The base deck and second level get Ø3.4 mm clearance holes at the same spots; screws come up through the deck and down through the second level. The wall arches over each wheel opening, and over each motor mount when the wheels are outside and the motors sit above the deck, with 2 mm clearance; each arch has a rounded top that rises up to 6 mm above the clearance line, like a wheel well. A wall too short to keep 3 mm above an arch has a gap there instead, so it prints in pieces. The wall also leaves a gap for the control panel or an edge-mounted power switch. Weight uses 0.75 g/cm³, a typical infill value. Print files: the wall as STL, the deck outline as DXF (outline, wheel openings, and wall screw holes on separate layers, millimetres), and each plate as STL. The plate files hold only the outline, wheel openings, and wall screw holes; add the holes for mounts, casters, and boards in your CAD program. Check every file in a slicer or laser program before cutting.</li>
     <li>Power module: DFRobot DFR0205, 46 × 50 × 20 mm, mounting holes Ø3.2 mm at 39.5 × 44.5 mm (DFRobot wiki, Core Electronics). Its weight is not published; 15 g is an estimate. This season's class choice; the Pololu regulators stay as the other choice.</li>
     <li>Teensy carrier turn: 0° puts the Teensy's USB end toward the front, then 90° right, 180° back, 270° left. The USB end is marked in the top view.</li>
     <li>Step 4: the second level has the same outline and wheel cutouts as the base deck, with four standoffs or the perimeter wall. Spacing is the gap from the top of the base deck to the underside of the second level; Fit spacing sets it 5 mm above the tallest thing on the base deck (motor mounts, battery, regulators). Battery size and weight are an example until a pack is chosen (Components reference, open item); enter the real pack's numbers. D36V50F5: 25.4 × 25.4 × 9.5 mm, 7.0 g; D24V7F3: 8.6 × 13.7 × 4.1 mm, 0.5 g (Pololu). The 20 mm panel switch is drawn as a 20 mm block standing on the deck edge; its depth and weight are not published, so it adds no weight. Fuse holder and wires are not drawn. Standoff weight is not counted.</li>
@@ -601,7 +601,7 @@ Object.assign(G,{bad:null,wtypeNote:wt==='mec'?'Mecanum rollers do not grip like
 draw3();
 }
 /* ---------- perimeter wall (Vortex style) ---------- */
-const WALL={T:7,bore:4.0,depth:6.2,ch:5.0,chd:0.5,hole:3.4,maxGap:50,clr:2,minTop:3,dens:0.75};
+const WALL={T:7,bore:4.0,depth:6.2,ch:5.0,chd:0.5,hole:3.4,maxGap:50,clr:2,minTop:3,cap:6,dens:0.75};
 function outlinePts(g){
  if(g.poly)return g.poly.map(p=>[p[0],p[1]]);
  const hw=g.hw,L=g.L;
@@ -629,14 +629,14 @@ function buildWall(g,H,ctx){
  if(ctx.pnl)A.push({x0:-ctx.pnl/2-1,x1:ctx.pnl/2+1,y0:g.L/2-WALL.T-5,y1:g.L/2+5,h:Infinity,why:'control panel'});
  else if(ctx.sw){const w=ctx.sw;if(w==='rear')A.push({x0:-11,x1:11,y0:g.L/2-WALL.T-5,y1:g.L/2+5,h:Infinity,why:'power switch'});
   else{const sx=w==='left'?-1:1,xa=sx*(g.hw+5),xb=sx*(g.hw-WALL.T-5);A.push({x0:Math.min(xa,xb),x1:Math.max(xa,xb),y0:-11,y1:11,h:Infinity,why:'power switch'})}}
- A.forEach(a=>{a.full=!isFinite(a.h)||H-a.h<WALL.minTop;a.h=Math.max(0,a.h)});
+ A.forEach(a=>{a.h=Math.max(0,a.h);a.rv=isFinite(a.h)?Math.min(WALL.cap,(a.y1-a.y0)/2):0;a.top=a.h+a.rv;a.full=!isFinite(a.h)||H-a.top<WALL.minTop});
  const segs=[];let per=0;for(let i=0;i<mid.length;i++){const a=mid[i],b=mid[(i+1)%mid.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]);segs.push([a,b,l,per]);per+=l}
  const N=Math.max(4,Math.ceil(per/WALL.maxGap)),sp=per/N,ins=[],inA=(x,y,m)=>A.some(a=>x>a.x0-m&&x<a.x1+m&&y>a.y0-m&&y<a.y1+m);
  const at=d=>{for(const [a,b,l,o] of segs)if(d<=o+l){const t=l?(d-o)/l:0;return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}return mid[0]};
  const y0=-g.L/2;let s0=0,best=1e9;segs.forEach(([a,b,l,o])=>{const v=Math.abs(a[0])+Math.abs(a[1]-y0);if(v<best){best=v;s0=o}});
  for(let i=0;i<N;i++){const [x,y]=at((s0+(i+0.5)*sp)%per);if(!inA(x,y,4))ins.push([x,y])}
  const ring=Math.abs(polyArea(outer))-Math.abs(polyArea(inner));let vol=ring*H;
- A.forEach(a=>{const span=Math.min(a.y1-a.y0,a.x1-a.x0,60);vol-=span*WALL.T*(a.full?H:Math.min(a.h,H))});
+ A.forEach(a=>{const span=Math.min(a.y1-a.y0,a.x1-a.x0,60);vol-=span*WALL.T*(a.full?H:Math.min(a.h+a.rv*Math.PI/4,H))});
  return{outer,inner,mid,H,arches:A,ins,per,vol:Math.max(0,vol),mass:Math.max(0,vol)*WALL.dens/1000}}
 /* ---------- step 3: front sensors ---------- */
 const st3={qs:15,qh:10,cs:20,ch:120,ct:35,lh:40,l4h:30,l4f:true,l4l:false,l4r:false};
@@ -777,7 +777,7 @@ if(G.wall){const Wz1=g.dTop+G.wall.H;items.forEach(a=>{if(['lv2','pnl','sw'].inc
   const xs=[a.x0+0.5,(a.x0+a.x1)/2,a.x1-0.5],ys=[a.y0+0.5,(a.y0+a.y1)/2,a.y1-0.5];
   if(xs.some(x=>ys.some(y=>!inPoly(G.wall.inner,x,y))))(a.step===5?bad5:bad4).push(`The ${a.name} runs into the perimeter wall.`)});
  const fa=G.wall.arches.filter(a=>a.full&&isFinite(a.h)&&a.why!=='control panel'&&a.why!=='power switch');
- if(fa.length)watch4.push(`The wall is too short to arch over the ${[...new Set(fa.map(a=>a.why))].join(' and ')}, so it has a gap there. A wall of ${Math.ceil((Math.max(...fa.map(a=>a.h))+WALL.minTop)/5)*5} mm bridges it.`);
+ if(fa.length)watch4.push(`The wall is too short to arch over the ${[...new Set(fa.map(a=>a.why))].join(' and ')}, so it has a gap there. A wall of ${Math.ceil((Math.max(...fa.map(a=>a.top))+WALL.minTop)/5)*5} mm bridges it.`);
  if(G.wall.ins.length<6)watch4.push(`Only ${G.wall.ins.length} insert spots fit between the arches. Check that the second level is held firmly.`)}
 {let need=0;if(G.rd&&st.pos!=='below')need=Math.max(need,g.mTop-g.dTop);items.forEach(a=>{if(a.kind!=='lv2'&&a.kind!=='pnl'&&Math.abs(a.z0-g.dTop)<0.01)need=Math.max(need,a.z1-g.dTop)});G.fit4=Math.max(15,Math.min(100,Math.ceil(need+5)));if(WL)G.fit4=Math.min(100,Math.ceil(G.fit4/5)*5)}
 /* control panel face layout (u across, v down from panel top) */
@@ -895,7 +895,7 @@ if(f4)ts+=RR(Fc-L4.t,l4z-L4.h/2,Fc,l4z+L4.h/2);
 if(r4)ts+=RR(yS-L4.w/2,l4z-L4.h/2,yS+L4.w/2,l4z+L4.h/2);
 sv+=`<g fill="var(--tof)" stroke="var(--tof-line)" stroke-width="0.8">${ts}</g>`;
 if(LV&&G.wall){const W=G.wall,ra=W.arches.filter(a=>a.x0+a.x1>0);
- sv+=`<defs><mask id="wm3"><rect x="0" y="0" width="680" height="600" fill="#fff"/>${ra.map(a=>RR(a.y0,g.dTop-1,a.y1,g.dTop+(a.full?W.H+1:a.h),'fill="#000"')).join('')}</mask></defs><g mask="url(#wm3)" fill="var(--accent)" fill-opacity="0.35" stroke="var(--accent)" stroke-width="1">${RR(-g.L/2,g.dTop,g.L/2,z2b)}</g>`}
+ sv+=`<defs><mask id="wm3"><rect x="0" y="0" width="680" height="600" fill="#fff"/>${ra.map(a=>RR(a.y0,g.dTop-1,a.y1,g.dTop+(a.full?W.H+1:a.h),'fill="#000"')+(a.full?'':`<ellipse cx="${X2((a.y0+a.y1)/2)}" cy="${Z2(g.dTop+a.h)}" rx="${(a.y1-a.y0)}" ry="${a.rv*2}" fill="#000"/>`)).join('')}</mask></defs><g mask="url(#wm3)" fill="var(--accent)" fill-opacity="0.35" stroke="var(--accent)" stroke-width="1">${RR(-g.L/2,g.dTop,g.L/2,z2b)}</g>`}
 else if(LV){const sy=g.L/2-12;sv+=`<g fill="var(--accent)" opacity="0.7">${RR(-sy-2.5,g.dTop,-sy+2.5,z2b)}${RR(sy-2.5,g.dTop,sy+2.5,z2b)}</g>`}
 items.forEach(a=>{if(a.kind==='lv2')sv+=`<g fill="var(--body)" stroke="var(--accent)" stroke-width="1">${RR(a.y0,a.z0,a.y1,a.z1)}</g>`;
  else if(a.kind==='sw')sv+=`<g fill="var(--reg)" stroke="var(--reg-line)" stroke-width="1">${RR(a.y0+5,a.z0,a.y1-5,a.z1,'rx="2"')}</g>`;
@@ -979,7 +979,7 @@ const plateCuts=g=>{if(st.place==='outside')return[];const cx2=st.place==='wells
 const baseName=()=>(document.getElementById('rname').value.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'robot');
 async function wallSTL(){const W=G.wall;if(!W)return;const w=await manifold(),{Manifold,CrossSection}=w,H=W.H,cut=[];
  let m=new CrossSection([fy(W.outer),fy(W.inner)],'EvenOdd').extrude(H);
- W.arches.forEach(a=>{const hh=a.full?H+2:a.h;cut.push(Manifold.cube([a.x1-a.x0,a.y1-a.y0,hh+1]).translate([a.x0,-a.y1,-1]))});
+ W.arches.forEach(a=>{const hh=a.full?H+2:a.h;cut.push(Manifold.cube([a.x1-a.x0,a.y1-a.y0,hh+1]).translate([a.x0,-a.y1,-1]));if(!a.full&&a.rv>0)cut.push(Manifold.cylinder(a.x1-a.x0,1,1,96).rotate([0,90,0]).scale([1,(a.y1-a.y0)/2,a.rv]).translate([a.x0,-(a.y0+a.y1)/2,a.h]))});
  const r=WALL.bore/2,rc=WALL.ch/2,cd=WALL.chd,dp=WALL.depth;
  W.ins.forEach(([x,y])=>{const Y_=-y;
   cut.push(Manifold.cylinder(dp+cd+1,r,r,40).translate([x,Y_,-1]),Manifold.cylinder(cd,rc,r,40).translate([x,Y_,0]),Manifold.cylinder(1,rc,rc,40).translate([x,Y_,-1]));
@@ -1007,7 +1007,7 @@ document.getElementById('dl-dxf').addEventListener('click',e=>runDL(e.target,asy
 const SAVE_KEY='lrq-sample-drive-bases-v2',DEF=JSON.parse(JSON.stringify(st)),DEF3=JSON.parse(JSON.stringify(st3)),DEF4=JSON.parse(JSON.stringify(st4)),DEF5=JSON.parse(JSON.stringify(st5));
 const RANGE={wb:[80,160],adj:[-9,20],deck:[1,12],cut:[0,30]};
 let ready=false;
-function snapshot(){return{page:'LRQ Sample Drive Bases',pageVersion:'1.14',saved:new Date().toISOString(),name:document.getElementById('rname').value.trim(),step:curStep,view:curView,rev:{...rev},st:{...st},st3:{...st3},st4:{...st4},st5:{...st5}}}
+function snapshot(){return{page:'LRQ Sample Drive Bases',pageVersion:'1.14.1',saved:new Date().toISOString(),name:document.getElementById('rname').value.trim(),step:curStep,view:curView,rev:{...rev},st:{...st},st3:{...st3},st4:{...st4},st5:{...st5}}}
 function persist(){if(!ready)return;try{localStorage.setItem(SAVE_KEY,JSON.stringify(snapshot()))}catch(e){}}
 function applySave(o){
  if(!o||typeof o!=='object'||!o.st||!o.st3)throw new Error('not a save');
