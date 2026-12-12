@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>LRQ 00 Reference - Sample Drive Bases v1.13</title>
+<title>LRQ 00 Reference - Sample Drive Bases v1.14</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: two-step workbench — step 1 top view, step 2 side view; controls, scale drawing, readouts, notes */
@@ -109,9 +109,9 @@ button.fix{border-color:var(--accent);color:var(--accent);font-weight:500}
 
 <div class="wrap">
 <header>
-  <div class="code">LRQ 00 · REFERENCE · v1.13</div>
+  <div class="code">LRQ 00 · REFERENCE · v1.14</div>
   <h1>Sample drive bases</h1>
-  <p>Work through the steps on the right. The page starts blank; each part appears in the drawing when you choose it, and the drawing keeps the whole robot. Step 1: lay out the drive base. Step 2: set casters, deck, and motor mount. Step 3: add the front sensors. Step 4: add a second level and place the battery, switch, and regulators. Step 5: place the Teensy, motor drivers, IMU, mux, and color sensors. Step 6: check tipping and drive-wheel grip on a 25° ramp. Switch between top and side views at any time. Drawn to scale with Pololu 25D or 20D gearmotors.</p>
+  <p>Work through the steps on the right. The page starts blank; each part appears in the drawing when you choose it, and the drawing keeps the whole robot. Step 1: lay out the drive base. Step 2: set casters, deck, and motor mount. Step 3: add the front sensors. Step 4: add a second level on standoffs or a printed perimeter wall, and place the battery, switch, and power module. Step 5: place the Teensy, motor drivers, IMU, mux, and color sensors. Step 6: check tipping and drive-wheel grip on a 25° ramp. Switch between top and side views at any time. Drawn to scale with Pololu 25D or 20D gearmotors.</p>
 </header>
 
 <div class="work">
@@ -201,8 +201,10 @@ button.fix{border-color:var(--accent);color:var(--accent);font-weight:500}
 <div class="controls">
   <div class="sub">1 · Second level</div>
   <div class="row"><span class="l">Second level</span><button id="lv2btn" onclick="s4set('lv2',!st4.lv2)">Add second level</button></div>
-  <div class="row" id="g4-gaprow"><span class="l">Spacing</span><input type="range" id="s4-gap" min="15" max="100" step="1" oninput="s4set('gap',+this.value)" aria-label="Gap between base deck and second level in millimetres"><span class="val" id="s4-gapv"></span><button id="fitbtn" onclick="fitSpacing()">Fit spacing</button></div>
+  <div class="row" id="g4-sup"><span class="l">Supports</span></div>
+  <div class="row" id="g4-gaprow"><span class="l" id="gap-l">Spacing</span><input type="range" id="s4-gap" min="15" max="100" step="1" oninput="s4set('gap',+this.value)" aria-label="Gap between base deck and second level in millimetres"><span class="val" id="s4-gapv"></span><button id="fitbtn" onclick="fitSpacing()">Fit spacing</button></div>
   <div class="row" id="g4-t2"><span class="l">Thickness</span></div>
+  <div class="row" id="g4-files"><span class="l">Print files</span><button id="dl-wall">Wall (STL)</button><button id="dl-dxf">Plate outline (DXF)</button><button id="dl-p1">Base plate (STL)</button><button id="dl-p2">Second level (STL)</button><span class="hint" id="dl-hint"></span></div>
   <div class="sub">2 · Battery · 2S LiPo</div>
   <div class="row"><span class="l">Size (mm)</span><input type="number" id="s4-bl" min="30" max="200" step="1" aria-label="Battery length in millimetres"><span class="hint">×</span><input type="number" id="s4-bw" min="15" max="80" step="1" aria-label="Battery width in millimetres"><span class="hint">×</span><input type="number" id="s4-bh" min="8" max="50" step="1" aria-label="Battery height in millimetres"></div>
   <div class="row"><span class="l">Weight (g)</span><input type="number" id="s4-bm" min="20" max="400" step="1" aria-label="Battery weight in grams"><span class="hint">Example size and weight until a pack is chosen. Enter your pack's numbers.</span></div>
@@ -219,8 +221,9 @@ button.fix{border-color:var(--accent);color:var(--accent);font-weight:500}
   <div class="row" id="g4-pnlrows3"><span class="l">Handle height</span><input type="range" id="s4-hh" min="15" max="40" step="1" oninput="s4set('hh',+this.value)" aria-label="Handle height above the panel in millimetres"><span class="val" id="s4-hhv"></span></div>
   <div class="row" id="g4-tg"><span class="l">Start toggle hole</span></div>
   <div class="row" id="g4-tj"><span class="l">Test jacks</span></div>
-  <div class="sub">4 · Regulators</div>
-  <div class="row" id="g4-r5w"><span class="l">D36V50F5 5 V</span></div>
+  <div class="sub">4 · Power module</div>
+  <div class="row" id="g4-pwr"><span class="l">Power</span></div>
+  <div class="row" id="g4-r5w"><span class="l" id="r5-l">D36V50F5 5 V</span></div>
   <div class="row" id="g4-r5"><span class="l">Spot</span></div>
   <div class="row" id="g4-r3w"><span class="l">D24V7F3 3.3 V</span></div>
   <div class="row" id="g4-r3"><span class="l">Spot</span></div>
@@ -303,7 +306,10 @@ button.fix{border-color:var(--accent);color:var(--accent);font-weight:500}
     <li>VL53L4CD: 18° field of view (ST). The board is not chosen yet; it is drawn at the size of Pololu carrier #3692 (12.7 × 17.8 × 2.2 mm) as an example. Side spots are drawn 30 mm behind the front edge.</li>
     <li>Step 3 checks are footprint checks from above plus the heights shown. Wires, headers, and sensor mounts are not drawn.</li>
     <li>Center of balance (⊕) is the weighted average of the parts drawn so far: motor #4805 101 g (Pololu), 70 × 8 mm wheel 14.2 g with tire (Pololu, 0.5 oz), hub #1081 3.2 g, bracket #2676 8.5 g, motor #3701 44 g, casters #955 29.8 g, #952 2.0 g, #950 0.85 g (Pololu, 1.05/0.07/0.03 oz), QTRX-MD-08A 3.1 g, OpenMV RT1062 20 g, VL53L8CX carrier 0.7 g, VL53L4CD carrier 0.5 g. Estimates: other wheel sizes scaled from the 70 × 8 mm wheel by diameter squared and width; printed mounts 15.7 g (25D) and 9.7 g (20D) from the STL volume at solid PLA (1.24 g/cm³), so a print with infill weighs less; deck densities acrylic 1.19 and 3D-printed 0.75 g/cm³ (typical values; a print depends on its infill). Each part counts at its own center. The battery, Teensy, motor drivers, and regulators are not placed yet, so the point will move when steps 4 and 5 add them.</li>
-    <li>Step 4: the second level has the same outline and wheel cutouts as the base deck, with four standoffs. Spacing is the gap from the top of the base deck to the underside of the second level; Fit spacing sets it 5 mm above the tallest thing on the base deck (motor mounts, battery, regulators). Battery size and weight are an example until a pack is chosen (Components reference, open item); enter the real pack's numbers. D36V50F5: 25.4 × 25.4 × 9.5 mm, 7.0 g; D24V7F3: 8.6 × 13.7 × 4.1 mm, 0.5 g (Pololu). The 20 mm panel switch is drawn as a 20 mm block standing on the deck edge; its depth and weight are not published, so it adds no weight. Fuse holder and wires are not drawn. Standoff weight is not counted.</li>
+    <li>Perimeter wall (Step 4, from the Vortex build): a printed wall 7 mm thick that follows the body outline and holds the second level, instead of four standoffs. Height is picked in 5 mm steps from 15 mm, because each face has an insert pocket. Pockets match the Vortex spec for Ruthex M3 tall inserts (5.7 mm long): a Ø4.0 bore 6.2 mm deep behind a 0.5 mm chamfer (Ø5.0 to Ø4.0), on both the bottom and top faces, at most about 50 mm apart along the wall. The base deck and second level get Ø3.4 mm clearance holes at the same spots; screws come up through the deck and down through the second level. The wall arches over each wheel opening, and over each motor mount when the wheels are outside and the motors sit above the deck, with 2 mm clearance; arches are drawn square-topped. A wall too short to keep 3 mm above an arch has a gap there instead, so it prints in pieces. The wall also leaves a gap for the control panel or an edge-mounted power switch. Weight uses 0.75 g/cm³, a typical infill value. Print files: the wall as STL, the deck outline as DXF (outline, wheel openings, and wall screw holes on separate layers, millimetres), and each plate as STL. The plate files hold only the outline, wheel openings, and wall screw holes; add the holes for mounts, casters, and boards in your CAD program. Check every file in a slicer or laser program before cutting.</li>
+    <li>Power module: DFRobot DFR0205, 46 × 50 × 20 mm, mounting holes Ø3.2 mm at 39.5 × 44.5 mm (DFRobot wiki, Core Electronics). Its weight is not published; 15 g is an estimate. This season's class choice; the Pololu regulators stay as the other choice.</li>
+    <li>Teensy carrier turn: 0° puts the Teensy's USB end toward the front, then 90° right, 180° back, 270° left. The USB end is marked in the top view.</li>
+    <li>Step 4: the second level has the same outline and wheel cutouts as the base deck, with four standoffs or the perimeter wall. Spacing is the gap from the top of the base deck to the underside of the second level; Fit spacing sets it 5 mm above the tallest thing on the base deck (motor mounts, battery, regulators). Battery size and weight are an example until a pack is chosen (Components reference, open item); enter the real pack's numbers. D36V50F5: 25.4 × 25.4 × 9.5 mm, 7.0 g; D24V7F3: 8.6 × 13.7 × 4.1 mm, 0.5 g (Pololu). The 20 mm panel switch is drawn as a 20 mm block standing on the deck edge; its depth and weight are not published, so it adds no weight. Fuse holder and wires are not drawn. Standoff weight is not counted.</li>
     <li>Control panel: an upright 3 mm plate on the back edge, in the deck material, with a handle across the top (10 mm wide bar). It holds the 20 mm power switch, the start toggle (6 or 12 mm hole; the switch is not chosen yet), a micro-USB panel port (12 mm hole, example size), the OLED, and optional test jacks (8 mm holes, 19 mm apart, example size). OLED: Pololu #3761, 128 × 64, 1.3″, 35.6 × 33.5 × 3.8 mm, 5.5 g, 3.3 V logic, four M3 holes. Fit panel grows the panel to hold its parts with 6 mm margins. Weights of the switches, port, and jacks are not counted.</li>
     <li>Step 5: Teensy 4.1 on the OONO D-1395P carrier is drawn at an example 85 × 55 × 20 mm, 30 g, because CZH-Labs does not publish the board size (Components reference open item); enter measured numbers. VNH5019 #1451: 38.1 × 27.9 × 7.6 mm, 6.5 g (Pololu). BNO085 #4754: 25.6 × 22.7 × 4.6 mm (Adafruit); weight drawn as 3 g, an estimate. I²C mux drawn as Adafruit #5626, 40.6 × 20.2 × 4.8 mm (Adafruit); weight 4 g, an estimate; the class has not chosen a mux board. AS7341 #4698: Adafruit does not list the board size; drawn at an example 25.4 × 17.8 × 4.6 mm and 2 g, facing down. "Next to each motor" puts each driver just ahead of a front motor or behind a rear one, so the motor leads stay short.</li>
     <li>Step 6 (ramp and tip): a standing-still estimate using the center of balance above. On a 25° ramp (rule 3.7) gravity leans 25° from straight down in the robot's frame, so the balance point shifts by its height × tan 25° (0.47): rearward facing up the ramp, forward facing down it. If it lands behind the rearmost wheel or caster contact, or ahead of the frontmost, the robot tips. "Tips at" is the ramp angle where that happens: the arctangent of (distance from the balance point to that contact ÷ balance point height). For 2WD the page assumes the robot rests on the drive wheels and the caster on the side the weight shifts toward; the share of weight left on the drive wheels sets the grip needed: friction coefficient ≈ tan 25° ÷ that share. With every wheel driven (4WD) the grip needed is tan 25° ≈ 0.47. The page does not know the friction of a given tire on the ramp surface, so compare the number with a real ramp test (the Session 02 test slipped).</li>
@@ -594,17 +600,55 @@ out2.innerHTML=!(RB&&RD)?'':tile('Lowest point ≈',r1(low)+' mm',low>10?'var(--
 Object.assign(G,{bad:null,wtypeNote:wt==='mec'?'Mecanum rollers do not grip like a plain tire; the grip number assumes rubber tires, so test on a ramp.':wt==='omni'?'Omni rollers spin sideways freely; the grip number assumes rubber tires, so test on a ramp, including at an angle.':null,rb:RB,rd:RD,w,mo:MO,mBot,mTop,bodySvg:body,leg1,nw,poly,L,hw,wi,wo,wf,wheels,motors,casters,cs,dBot,dTop,hR,D,cy,SR,W,stackTop,hBase,gBase:g,shape:st.shape,nd});
 draw3();
 }
+/* ---------- perimeter wall (Vortex style) ---------- */
+const WALL={T:7,bore:4.0,depth:6.2,ch:5.0,chd:0.5,hole:3.4,maxGap:50,clr:2,minTop:3,dens:0.75};
+function outlinePts(g){
+ if(g.poly)return g.poly.map(p=>[p[0],p[1]]);
+ const hw=g.hw,L=g.L;
+ if(g.shape==='round'){const P=[];for(let i=0;i<96;i++){const a=i/96*2*Math.PI;P.push([hw*Math.cos(a),hw*Math.sin(a)])}return P}
+ if(g.shape==='u'){const nw=g.nw,nd=g.nd;return [[-hw,-L/2],[-nw,-L/2],[-nw,-L/2+nd],[nw,-L/2+nd],[nw,-L/2],[hw,-L/2],[hw,L/2],[-hw,L/2]]}
+ const r=Math.min(8,hw,L/2),P=[];
+ [[hw-r,-L/2+r,-90],[hw-r,L/2-r,0],[-hw+r,L/2-r,90],[-hw+r,-L/2+r,180]].forEach(([cx,cy,a0])=>{for(let i=0;i<=6;i++){const a=(a0+i*15)*Math.PI/180;P.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}});
+ return P}
+const polyArea=P=>{let a=0;for(let i=0;i<P.length;i++){const [x1,y1]=P[i],[x2,y2]=P[(i+1)%P.length];a+=x1*y2-x2*y1}return a/2};
+function cleanPoly(P){const Q=[];P.forEach(p=>{const q=Q[Q.length-1];if(!q||Math.hypot(p[0]-q[0],p[1]-q[1])>1e-6)Q.push(p)});while(Q.length>2&&Math.hypot(Q[0][0]-Q[Q.length-1][0],Q[0][1]-Q[Q.length-1][1])<1e-6)Q.pop();return Q}
+function offsetPoly(P,d){P=cleanPoly(P);const n=P.length,sg=polyArea(P)>0?1:-1,out=[];
+ const nrm=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return[-dy/l*sg,dx/l*sg]};
+ for(let i=0;i<n;i++){const a=P[(i-1+n)%n],b=P[i],c=P[(i+1)%n],n1=nrm(a,b),n2=nrm(b,c);
+  const p1=[a[0]+n1[0]*d,a[1]+n1[1]*d],d1=[b[0]-a[0],b[1]-a[1]],p2=[b[0]+n2[0]*d,b[1]+n2[1]*d],d2=[c[0]-b[0],c[1]-b[1]];
+  const den=d1[0]*d2[1]-d1[1]*d2[0];
+  if(Math.abs(den)<1e-9){out.push([b[0]+n1[0]*d,b[1]+n1[1]*d]);continue}
+  const t=((p2[0]-p1[0])*d2[1]-(p2[1]-p1[1])*d2[0])/den;out.push([p1[0]+d1[0]*t,p1[1]+d1[1]*t])}
+ return out}
+const inPoly=(P,x,y)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const [xi,yi]=P[i],[xj,yj]=P[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
+function buildWall(g,H,ctx){
+ const outer=cleanPoly(outlinePts(g)),inner=offsetPoly(outer,WALL.T),mid=offsetPoly(outer,WALL.T/2),A=[],big=g.hw+20,c=WALL.clr;
+ if(st.place!=='outside')g.wheels.forEach(q=>{const xa=q.s*(g.wi-3-c),xb=q.s*big;A.push({x0:Math.min(xa,xb),x1:Math.max(xa,xb),y0:q.y0-4-c,y1:q.y1+4+c,h:g.D+c-g.dTop,why:'wheel'})});
+ else if(st.pos==='above')g.motors.forEach(({s,y})=>{const p3=st.mount==='print',hm=p3?g.mo.pw:12.5,back=p3?PML:52,xa=s*(g.wf-back-c),xb=s*big;
+  A.push({x0:Math.min(xa,xb),x1:Math.max(xa,xb),y0:y-hm-c,y1:y+hm+c,h:g.mTop-g.dTop+c,why:'motor mount'})});
+ if(ctx.pnl)A.push({x0:-ctx.pnl/2-1,x1:ctx.pnl/2+1,y0:g.L/2-WALL.T-5,y1:g.L/2+5,h:Infinity,why:'control panel'});
+ else if(ctx.sw){const w=ctx.sw;if(w==='rear')A.push({x0:-11,x1:11,y0:g.L/2-WALL.T-5,y1:g.L/2+5,h:Infinity,why:'power switch'});
+  else{const sx=w==='left'?-1:1,xa=sx*(g.hw+5),xb=sx*(g.hw-WALL.T-5);A.push({x0:Math.min(xa,xb),x1:Math.max(xa,xb),y0:-11,y1:11,h:Infinity,why:'power switch'})}}
+ A.forEach(a=>{a.full=!isFinite(a.h)||H-a.h<WALL.minTop;a.h=Math.max(0,a.h)});
+ const segs=[];let per=0;for(let i=0;i<mid.length;i++){const a=mid[i],b=mid[(i+1)%mid.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]);segs.push([a,b,l,per]);per+=l}
+ const N=Math.max(4,Math.ceil(per/WALL.maxGap)),sp=per/N,ins=[],inA=(x,y,m)=>A.some(a=>x>a.x0-m&&x<a.x1+m&&y>a.y0-m&&y<a.y1+m);
+ const at=d=>{for(const [a,b,l,o] of segs)if(d<=o+l){const t=l?(d-o)/l:0;return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}return mid[0]};
+ const y0=-g.L/2;let s0=0,best=1e9;segs.forEach(([a,b,l,o])=>{const v=Math.abs(a[0])+Math.abs(a[1]-y0);if(v<best){best=v;s0=o}});
+ for(let i=0;i<N;i++){const [x,y]=at((s0+(i+0.5)*sp)%per);if(!inA(x,y,4))ins.push([x,y])}
+ const ring=Math.abs(polyArea(outer))-Math.abs(polyArea(inner));let vol=ring*H;
+ A.forEach(a=>{const span=Math.min(a.y1-a.y0,a.x1-a.x0,60);vol-=span*WALL.T*(a.full?H:Math.min(a.h,H))});
+ return{outer,inner,mid,H,arches:A,ins,per,vol:Math.max(0,vol),mass:Math.max(0,vol)*WALL.dens/1000}}
 /* ---------- step 3: front sensors ---------- */
 const st3={qs:15,qh:10,cs:20,ch:120,ct:35,lh:40,l4h:30,l4f:true,l4l:false,l4r:false};
 const QTR={w:61,d:20,t:3},CAM={h:45,w:36,d:29,hv:25.9,hh:32.95},L8={w:23,h:13,t:3,hf:22.5},L4={w:12.7,h:17.8,t:2.2,hf:9};
 const rad=a=>a*Math.PI/180;
-const st4={lv2:false,gap:40,t2:3,bl:100,bw:34,bh:17,bm:100,bwhere:'base',bor:'cross',by:40,bx:0,sw:'rear',r5w:'base',r5:'fl',r3w:'base',r3:'fr',pnl:false,pw:80,ph:90,hh:25,tg:12,tj:'off'};
+const st4={lv2:false,sup:'so',pwr:'dfr',gap:40,t2:3,bl:100,bw:34,bh:17,bm:100,bwhere:'base',bor:'cross',by:40,bx:0,sw:'rear',r5w:'base',r5:'fl',r3w:'base',r3:'fr',pnl:false,pw:80,ph:90,hh:25,tg:12,tj:'off'};
 const WHERE=[['under','Under deck'],['base','Base deck'],['lv2','Second level']],SPOTS=[['fl','Front left'],['fr','Front right'],['c','Center'],['rl','Rear left'],['rr','Rear right']];
-const OPT4={tg:[[6,'6 mm (mini)'],[12,'12 mm (standard)']],tj:[['off','None'],['on','Two covered jacks']],t2:[[3,'3 mm'],[4.5,'4.5 mm'],[6,'6 mm']],bwhere:WHERE,bor:[['len','Lengthwise'],['cross','Crosswise']],sw:[['rear','Rear edge'],['left','Left side'],['right','Right side']],r5w:WHERE,r5:SPOTS,r3w:WHERE,r3:SPOTS};
-const L4K={pnl:'pnl',pw:'pnl',ph:'pnl',hh:'pnl',tg:'pnl',tj:'pnl',lv2:'lv2',gap:'lv2',t2:'lv2',bl:'batt',bw:'batt',bh:'batt',bm:'batt',bwhere:'batt',bor:'batt',by:'batt',bx:'batt',sw:'sw',r5w:'reg',r5:'reg',r3w:'reg',r3:'reg'};
+const OPT4={pwr:[['dfr','DFRobot DFR0205'],['pol','Pololu regulators']],sup:[['so','Four standoffs'],['wall','Perimeter wall']],tg:[[6,'6 mm (mini)'],[12,'12 mm (standard)']],tj:[['off','None'],['on','Two covered jacks']],t2:[[3,'3 mm'],[4.5,'4.5 mm'],[6,'6 mm']],bwhere:WHERE,bor:[['len','Lengthwise'],['cross','Crosswise']],sw:[['rear','Rear edge'],['left','Left side'],['right','Right side']],r5w:WHERE,r5:SPOTS,r3w:WHERE,r3:SPOTS};
+const L4K={pnl:'pnl',pw:'pnl',ph:'pnl',hh:'pnl',tg:'pnl',tj:'pnl',lv2:'lv2',sup:'lv2',gap:'lv2',t2:'lv2',bl:'batt',bw:'batt',bh:'batt',bm:'batt',bwhere:'batt',bor:'batt',by:'batt',bx:'batt',sw:'sw',pwr:'reg',r5w:'reg',r5:'reg',r3w:'reg',r3:'reg'};
 rev.batt=rev.sw=rev.reg=false;
 const st5={tl:85,tw:55,th:20,tm:30,tw5:'base',ts:'c',tor:'len',dw:'base',dl:'near',ds:'rr',iw:'base',is:'c',mw:'base',ms:'fl',cs:25,cx:30,ch:10};
-const OPT5={tw5:WHERE,ts:SPOTS,tor:[['len','Lengthwise'],['cross','Crosswise']],dw:WHERE,dl:[['near','Next to each motor'],['group','Grouped at a spot']],ds:SPOTS,iw:WHERE,is:SPOTS,mw:WHERE,ms:SPOTS};
+const OPT5={tw5:WHERE,ts:SPOTS,tor:[['len','0° · USB front'],['cross','90° · USB right'],['len2','180° · USB back'],['cross2','270° · USB left']],dw:WHERE,dl:[['near','Next to each motor'],['group','Grouped at a spot']],ds:SPOTS,iw:WHERE,is:SPOTS,mw:WHERE,ms:SPOTS};
 const L5K={tl:'tee',tw:'tee',th:'tee',tm:'tee',tw5:'tee',ts:'tee',tor:'tee',dw:'drv',dl:'drv',ds:'drv',iw:'imu',is:'imu',mw:'mux',ms:'mux',cs:'col',cx:'col',ch:'col'};
 rev.tee=rev.drv=rev.imu=rev.mux=rev.col=false;
 function s5set(k,v){st5[k]=v;rev[L5K[k]]=true;draw3()}
@@ -626,14 +670,17 @@ document.querySelectorAll('button[data-k5]').forEach(b=>{const k=b.dataset.k5;b.
 ['tl','tw','th','tm'].forEach(k=>{const el=$('s5-'+k);if(document.activeElement!==el)el.value=st5[k]});
 [['cs',' mm'],['cx',' mm'],['ch',' mm']].forEach(([k,u])=>{$('s5-'+k).value=st5[k];$('s5-'+k+'v').textContent=st5[k]+u});
 $('g5-ds').classList.toggle('dim',st5.dl!=='group');$('ds-hint').textContent=st5.dl==='group'?'':'Used when grouped';
+if(st4.lv2&&st4.sup==='wall')st4.gap=Math.max(15,Math.min(100,Math.ceil(st4.gap/5)*5));
 {const lay={lv2:st4.lv2,batt:rev.batt,sw:rev.sw,reg:rev.reg,pnl:st4.pnl};
  $('pnlbtn').textContent=st4.pnl?'Remove control panel':'Add control panel';$('pnlbtn').classList.toggle('on',st4.pnl);
  ['g4-pnlrows1','g4-pnlrows2','g4-pnlrows3','g4-tg','g4-tj'].forEach(id=>$(id).classList.toggle('dim',!st4.pnl));
  [['pw','s4-pwv'],['ph','s4-phv'],['hh','s4-hhv']].forEach(([k,id])=>{$('s4-'+k).value=st4[k];$(id).textContent=st4[k]+' mm'});
  $('g4-sw').classList.toggle('dim',st4.pnl);$('sw-hint').textContent=st4.pnl?'On the control panel':'';
  document.querySelectorAll('button[data-k4]').forEach(b=>{const k=b.dataset.k4;b.classList.toggle('on',!!lay[L4K[k]]&&String(st4[k])===b.dataset.v);if(b.dataset.v==='lv2')b.style.opacity=st4.lv2?'':'0.45'});
+ $('r5-l').textContent=st4.pwr==='dfr'?'DFR0205':'D36V50F5 5 V';['g4-r3w','g4-r3'].forEach(id=>$(id).hidden=st4.pwr==='dfr');
  $('lv2btn').textContent=st4.lv2?'Remove second level':'Add second level';$('lv2btn').classList.toggle('on',st4.lv2);
- $('g4-gaprow').classList.toggle('dim',!st4.lv2);$('g4-t2').classList.toggle('dim',!st4.lv2);$('fitbtn').disabled=!st4.lv2;
+ $('g4-gaprow').classList.toggle('dim',!st4.lv2);$('g4-sup').classList.toggle('dim',!st4.lv2);$('g4-files').hidden=!(st4.lv2&&st4.sup==='wall');
+ $('gap-l').textContent=st4.lv2&&st4.sup==='wall'?'Wall height':'Spacing';$('s4-gap').step=st4.lv2&&st4.sup==='wall'?5:1;$('g4-t2').classList.toggle('dim',!st4.lv2);$('fitbtn').disabled=!st4.lv2;
  $('s4-gap').value=st4.gap;$('s4-gapv').textContent=st4.gap+' mm';$('s4-by').value=st4.by;$('s4-byv').textContent=st4.by+' mm';$('s4-bx').value=st4.bx;$('s4-bxv').textContent=st4.bx+' mm';
  ['bl','bw','bh','bm'].forEach(k=>{const el=$('s4-'+k);if(document.activeElement!==el)el.value=st4[k]});
  [['g4-bwhere','bwhere'],['g4-r5w','r5w'],['g4-r3w','r3w']].forEach(([id,k])=>$(id+'-hint').textContent=st4[k]==='lv2'&&!st4.lv2?'Add the second level first; drawn on the base deck for now.':'')}
@@ -685,6 +732,7 @@ if(any4&&l4z+L4.h/2>225)bad.push('A VL53L4CD is over the 225 mm height target.')
 /* ---------- step 4: power and second level ---------- */
 const s4=st4,RB4=rev.batt,RS4=rev.sw,RG4=rev.reg,LV=s4.lv2;
 const hwAt=y=>g.poly?polyHalf(g.poly,y):g.shape==='round'?Math.sqrt(Math.max(0,g.hw*g.hw-y*y)):g.hw;
+const WL=LV&&s4.sup==='wall';if(WL)s4.gap=Math.max(15,Math.min(100,Math.ceil(s4.gap/5)*5));
 const z2b=g.dTop+s4.gap,z2t=z2b+s4.t2;
 const whereZ=(w,t)=>{const ww=w==='lv2'&&!LV?'base':w;return ww==='under'?[g.dBot-t,g.dBot]:ww==='lv2'?[z2t,z2t+t]:[g.dTop,g.dTop+t]};
 const SPOT={fl:[-.5,-.5],fr:[.5,-.5],c:[0,0],rl:[-.5,.5],rr:[.5,.5]};
@@ -692,15 +740,17 @@ const bx4=(name,kind,cx,cy,w,d,z,m)=>({name,kind,m,x0:cx-w/2,x1:cx+w/2,y0:cy-d/2
 const items=[];
 if(LV)items.push({name:'second level',kind:'lv2',m:0,x0:-g.hw,x1:g.hw,y0:-g.L/2,y1:g.L/2,z0:z2b,z1:z2t});
 if(RB4){const wd=s4.bor==='len'?[s4.bw,s4.bl]:[s4.bl,s4.bw];items.push(bx4('battery','batt',s4.bx,s4.by,wd[0],wd[1],whereZ(s4.bwhere,s4.bh),s4.bm))}
-if(RG4){const p=SPOT[s4.r5],q=SPOT[s4.r3];items.push(bx4('5 V regulator','reg',p[0]*g.hw,p[1]*g.L/2,25.4,25.4,whereZ(s4.r5w,9.5),7.0));items.push(bx4('3.3 V regulator','reg',q[0]*g.hw,q[1]*g.L/2,8.6,13.7,whereZ(s4.r3w,4.1),0.5))}
+if(RG4){const p=SPOT[s4.r5],q=SPOT[s4.r3];if(s4.pwr==='dfr')items.push(bx4('power module','reg',p[0]*g.hw,p[1]*g.L/2,46,50,whereZ(s4.r5w,20),15));
+ else{items.push(bx4('5 V regulator','reg',p[0]*g.hw,p[1]*g.L/2,25.4,25.4,whereZ(s4.r5w,9.5),7.0));items.push(bx4('3.3 V regulator','reg',q[0]*g.hw,q[1]*g.L/2,8.6,13.7,whereZ(s4.r3w,4.1),0.5))}}
 const PN=s4.pnl,PT=3;
 if(PN){const pa=s4.pw*s4.ph*PT*{acrylic:1.19,ply:0.6,pla:0.75,al:2.7}[st.mat]/1000,ha=(s4.pw-10+2*s4.hh)*10*PT*{acrylic:1.19,ply:0.6,pla:0.75,al:2.7}[st.mat]/1000;
  items.push({name:'control panel',kind:'pnl',m:pa+ha+5.5,x0:-s4.pw/2,x1:s4.pw/2,y0:g.L/2-PT,y1:g.L/2,z0:g.dTop,z1:g.dTop+s4.ph})}
 if(RS4&&!PN){const sp=s4.sw==='rear'?[0,g.L/2]:[s4.sw==='left'?-hwAt(0):hwAt(0),0];items.push(bx4('power switch','sw',sp[0],sp[1],20,20,[g.dTop,g.dTop+20],0))}
+G.wall=WL&&G.rd&&G.rb?buildWall(g,s4.gap,{pnl:PN?s4.pw:0,sw:RS4&&!PN?s4.sw:''}):null;
 /* step 5 items */
 const s5=st5,R5={tee:rev.tee,drv:rev.drv,imu:rev.imu,mux:rev.mux,col:rev.col};
 const sp5=(k)=>{const p=SPOT[k];return[p[0]*g.hw,p[1]*g.L/2]};
-if(R5.tee){const c=sp5(s5.ts),wd=s5.tor==='len'?[s5.tw,s5.tl]:[s5.tl,s5.tw];items.push({...bx4('Teensy carrier','ctl',c[0],c[1],wd[0],wd[1],whereZ(s5.tw5,s5.th),s5.tm),step:5})}
+if(R5.tee){const c=sp5(s5.ts),lw=s5.tor==='len'||s5.tor==='len2',wd=lw?[s5.tw,s5.tl]:[s5.tl,s5.tw];items.push({...bx4('Teensy carrier','ctl',c[0],c[1],wd[0],wd[1],whereZ(s5.tw5,s5.th),s5.tm),step:5,usb:{len:[0,-1],cross:[1,0],len2:[0,1],cross2:[-1,0]}[s5.tor]||[0,-1]})}
 if(R5.drv&&G.rd){const n=g.motors.length,DW=38.1,DD=27.9,DH=7.6;
  if(s5.dl==='near')g.motors.forEach(({s,y},i)=>{const fwd=y<=g.cy+0.5?-1:1;items.push({...bx4(`motor driver ${i+1}`,'ctl',s*(g.wf-34),y+fwd*(g.mo.r+DD/2+2),DW,DD,whereZ(s5.dw,DH),6.5),step:5})});
  else{const c=sp5(s5.ds),tot=n*DD+(n-1)*3;for(let i=0;i<n;i++)items.push({...bx4(`motor driver ${i+1}`,'ctl',c[0],c[1]-tot/2+DD/2+i*(DD+3),DW,DD,whereZ(s5.dw,DH),6.5),step:5})}}
@@ -723,7 +773,13 @@ items.forEach((a,i)=>{const hits=new Set();
  if(hits.size)B.push(`The ${a.name} runs into the ${[...hits].join(' and the ')}.`);
  if(G.rb&&a.kind!=='sw'&&a.kind!=='lv2'&&[[a.x0,a.y0],[a.x1,a.y0],[a.x0,a.y1],[a.x1,a.y1]].some(([x,y])=>Math.abs(y)>g.L/2+0.5||Math.abs(x)>hwAt(y)+0.5))W.push(`The ${a.name} hangs over the edge of the deck.`);
  if(a.z0<10&&a.kind!=='col')B.push(`The ${a.name} is ${r1(a.z0)} mm off the floor, under the 10 mm speed-bump height.`)});
-{let need=0;if(G.rd&&st.pos!=='below')need=Math.max(need,g.mTop-g.dTop);items.forEach(a=>{if(a.kind!=='lv2'&&a.kind!=='pnl'&&Math.abs(a.z0-g.dTop)<0.01)need=Math.max(need,a.z1-g.dTop)});G.fit4=Math.max(15,Math.min(100,Math.ceil(need+5)))}
+if(G.wall){const Wz1=g.dTop+G.wall.H;items.forEach(a=>{if(['lv2','pnl','sw'].includes(a.kind)||a.z1<=g.dTop+0.01||a.z0>=Wz1-0.01)return;
+  const xs=[a.x0+0.5,(a.x0+a.x1)/2,a.x1-0.5],ys=[a.y0+0.5,(a.y0+a.y1)/2,a.y1-0.5];
+  if(xs.some(x=>ys.some(y=>!inPoly(G.wall.inner,x,y))))(a.step===5?bad5:bad4).push(`The ${a.name} runs into the perimeter wall.`)});
+ const fa=G.wall.arches.filter(a=>a.full&&isFinite(a.h)&&a.why!=='control panel'&&a.why!=='power switch');
+ if(fa.length)watch4.push(`The wall is too short to arch over the ${[...new Set(fa.map(a=>a.why))].join(' and ')}, so it has a gap there. A wall of ${Math.ceil((Math.max(...fa.map(a=>a.h))+WALL.minTop)/5)*5} mm bridges it.`);
+ if(G.wall.ins.length<6)watch4.push(`Only ${G.wall.ins.length} insert spots fit between the arches. Check that the second level is held firmly.`)}
+{let need=0;if(G.rd&&st.pos!=='below')need=Math.max(need,g.mTop-g.dTop);items.forEach(a=>{if(a.kind!=='lv2'&&a.kind!=='pnl'&&Math.abs(a.z0-g.dTop)<0.01)need=Math.max(need,a.z1-g.dTop)});G.fit4=Math.max(15,Math.min(100,Math.ceil(need+5)));if(WL)G.fit4=Math.min(100,Math.ceil(G.fit4/5)*5)}
 /* control panel face layout (u across, v down from panel top) */
 let pnlFace=null;
 if(PN){const m=6,tg=s4.tg,ow=35.6,oh=33.5,row=[['switch',20],['start',tg],['usb',12]],rw=row.reduce((a,r)=>a+r[1],0)+2*m;
@@ -767,13 +823,20 @@ if(RC)h+=`<line x1="${lx}" y1="${lyy}" x2="${lx+16}" y2="${lyy}" stroke="var(--a
 if(RT)h+=`<line x1="${lx}" y1="${lyy}" x2="${lx+16}" y2="${lyy}" stroke="var(--tof-line)" stroke-width="1" stroke-dasharray="2 3"/><text x="${lx+24}" y="${lyy}" dominant-baseline="central">Distance sensor view</text>`,lyy+=26;
 {let t4='';
  if(LV&&G.bodySvg){const sy=g.L/2-12,sx=Math.max(8,Math.min(0.6*g.hw,hwAt(sy)-8));G.so=[[-sx,-sy],[sx,-sy],[-sx,sy],[sx,sy]];
-  t4+=`<g fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="7 4">${G.bodySvg}</g><g fill="var(--accent)">${G.so.map(([x,y])=>`<circle cx="${X(x)}" cy="${Y(y)}" r="${3*S}"/>`).join('')}</g>`}
+  t4+=`<g fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="7 4">${G.bodySvg}</g>`;
+  if(G.wall){const W=G.wall,pth=P=>'M'+P.map(([x,y])=>X(x)+' '+Y(y)).join(' L')+' Z',ring=pth(W.outer)+' '+pth(W.inner);
+   t4+=`<defs><clipPath id="wallclip"><path d="${ring}" clip-rule="evenodd"/></clipPath></defs><path d="${ring}" fill="var(--accent)" fill-opacity="0.5" fill-rule="evenodd" stroke="var(--accent)" stroke-width="1"/>`;
+   t4+=`<g clip-path="url(#wallclip)">${W.arches.map(a=>R(a.x0,a.y0,a.x1,a.y1,`fill="${a.full?'var(--panel)':'var(--body)'}" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 2"`)).join('')}</g>`;
+   t4+=`<g fill="var(--fg)">${W.ins.map(([x,y])=>`<circle cx="${X(x)}" cy="${Y(y)}" r="${2*S}"/>`).join('')}</g>`}
+  else t4+=`<g fill="var(--accent)">${G.so.map(([x,y])=>`<circle cx="${X(x)}" cy="${Y(y)}" r="${3*S}"/>`).join('')}</g>`}
  items.forEach(a=>{if(a.kind==='lv2')return;const under=a.z1<=g.dBot+0.01,dash=under?' stroke-dasharray="4 3" fill-opacity="0.35"':'';
   if(a.kind==='sw')t4+=`<circle cx="${X((a.x0+a.x1)/2)}" cy="${Y((a.y0+a.y1)/2)}" r="${10*S}" fill="var(--reg)" stroke="var(--reg-line)" stroke-width="1"/><circle cx="${X((a.x0+a.x1)/2)}" cy="${Y((a.y0+a.y1)/2)}" r="${3*S}" fill="var(--reg-line)"/>`;
-  else t4+=R(a.x0,a.y0,a.x1,a.y1,`rx="2" fill="var(--${a.kind})" stroke="var(--${a.kind}-line)" stroke-width="1"${dash}`)});
+  else t4+=R(a.x0,a.y0,a.x1,a.y1,`rx="2" fill="var(--${a.kind})" stroke="var(--${a.kind}-line)" stroke-width="1"${dash}`);
+  if(a.usb){const [ux,uy]=a.usb,cx=(a.x0+a.x1)/2+ux*((a.x1-a.x0)/2-4),cy=(a.y0+a.y1)/2+uy*((a.y1-a.y0)/2-4),hx=ux?3:6,hy=ux?6:3;
+   t4+=R(cx-hx,cy-hy,cx+hx,cy+hy,'fill="var(--ctl-line)"')+`<text x="${X(cx-ux*16)}" y="${Y(cy-uy*13)}" text-anchor="middle" dominant-baseline="central" style="font-size:11px">USB</text>`}});
  if(PN)t4+=`<line x1="${X(-s4.pw/2+5)}" y1="${Y(g.L/2-1.5)}" x2="${X(s4.pw/2-5)}" y2="${Y(g.L/2-1.5)}" stroke="var(--pnl-line)" stroke-width="4" stroke-linecap="round"/>`;
  h+=t4;let ly4=300;const lx4=500;
- [LV&&['none','var(--accent)','Second level outline'],RB4&&['var(--batt)','var(--batt-line)','Battery'],(RG4||RS4)&&['var(--reg)','var(--reg-line)','Regulators / switch'],PN&&['var(--pnl)','var(--pnl-line)','Control panel + handle'],items.some(a=>a.kind==='ctl')&&['var(--ctl)','var(--ctl-line)','Control boards'],R5.col&&['var(--col)','var(--col-line)','Color sensors']].filter(Boolean).forEach(([f,s4c,tx])=>{h+=`<rect x="${lx4}" y="${ly4-8}" width="16" height="16" rx="3" fill="${f}" stroke="${s4c}" stroke-width="1"/><text x="${lx4+24}" y="${ly4}" dominant-baseline="central">${tx}</text>`;ly4+=26});
+ [LV&&['none','var(--accent)','Second level outline'],G.wall&&['var(--accent)','var(--accent)','Wall · inserts (•)'],RB4&&['var(--batt)','var(--batt-line)','Battery'],(RG4||RS4)&&['var(--reg)','var(--reg-line)',st4.pwr==='dfr'?'Power module / switch':'Regulators / switch'],PN&&['var(--pnl)','var(--pnl-line)','Control panel + handle'],items.some(a=>a.kind==='ctl')&&['var(--ctl)','var(--ctl-line)','Control boards'],R5.col&&['var(--col)','var(--col-line)','Color sensors']].filter(Boolean).forEach(([f,s4c,tx])=>{h+=`<rect x="${lx4}" y="${ly4-8}" width="16" height="16" rx="3" fill="${f}" stroke="${s4c}" stroke-width="1"/><text x="${lx4+24}" y="${ly4}" dominant-baseline="central">${tx}</text>`;ly4+=26});
  if(items.some(a=>a.kind!=='lv2'&&a.z1<=g.dBot+0.01))h+=`<text x="${lx4}" y="${ly4+6}">Dashed = under the deck.</text>`}
 /* center of balance: parts drawn so far */
 const cgSym=(x,y)=>`<g><circle cx="${x}" cy="${y}" r="8" fill="var(--panel)" stroke="var(--fg)" stroke-width="1.5"/><path d="M${x} ${y} L${x+8} ${y} A8 8 0 0 1 ${x} ${y+8} Z M${x} ${y} L${x-8} ${y} A8 8 0 0 1 ${x} ${y-8} Z" fill="var(--fg)"/></g>`;
@@ -790,7 +853,7 @@ if(G.rb){let A0=g.shape==='round'?Math.PI*g.hw*g.hw:2*g.hw*g.L,My0=0;
  if(st.place!=='outside'){const cx2=st.place==='wells'?g.hw+6:g.wo+3,cw=Math.max(0,Math.min(cx2,g.hw)-(g.wi-3));g.wheels.forEach(q=>{const ca=cw*(q.y1-q.y0+8);A-=ca;My-=ca*q.yc})}
  const DENS={acrylic:1.19,ply:0.6,pla:0.75,al:2.7};
  add(A*st.deck*DENS[st.mat]/1000,0,My/A,(g.dBot+g.dTop)/2);
- if(LV)add(A*s4.t2*DENS[st.mat]/1000,0,My/A,(z2b+z2t)/2)}
+ if(LV)add(A*s4.t2*DENS[st.mat]/1000,0,My/A,(z2b+z2t)/2);if(G.wall)add(G.wall.mass,0,My/A,g.dTop+G.wall.H/2)}
 items.forEach(a=>{if(a.m)add(a.m,(a.x0+a.x1)/2,(a.y0+a.y1)/2,(a.z0+a.z1)/2)});
 if(RQ)add(3.1,0,qyc,qz0+QTR.t/2);
 if(RC)add(20,0,cor.reduce((a,c)=>a+c[0],0)/4,cor.reduce((a,c)=>a+c[1],0)/4);
@@ -831,7 +894,9 @@ let ts=RT?RR(ly,lz-L8.h/2,Fc,lz+L8.h/2):'';
 if(f4)ts+=RR(Fc-L4.t,l4z-L4.h/2,Fc,l4z+L4.h/2);
 if(r4)ts+=RR(yS-L4.w/2,l4z-L4.h/2,yS+L4.w/2,l4z+L4.h/2);
 sv+=`<g fill="var(--tof)" stroke="var(--tof-line)" stroke-width="0.8">${ts}</g>`;
-if(LV){const sy=g.L/2-12;sv+=`<g fill="var(--accent)" opacity="0.7">${RR(-sy-2.5,g.dTop,-sy+2.5,z2b)}${RR(sy-2.5,g.dTop,sy+2.5,z2b)}</g>`}
+if(LV&&G.wall){const W=G.wall,ra=W.arches.filter(a=>a.x0+a.x1>0);
+ sv+=`<defs><mask id="wm3"><rect x="0" y="0" width="680" height="600" fill="#fff"/>${ra.map(a=>RR(a.y0,g.dTop-1,a.y1,g.dTop+(a.full?W.H+1:a.h),'fill="#000"')).join('')}</mask></defs><g mask="url(#wm3)" fill="var(--accent)" fill-opacity="0.35" stroke="var(--accent)" stroke-width="1">${RR(-g.L/2,g.dTop,g.L/2,z2b)}</g>`}
+else if(LV){const sy=g.L/2-12;sv+=`<g fill="var(--accent)" opacity="0.7">${RR(-sy-2.5,g.dTop,-sy+2.5,z2b)}${RR(sy-2.5,g.dTop,sy+2.5,z2b)}</g>`}
 items.forEach(a=>{if(a.kind==='lv2')sv+=`<g fill="var(--body)" stroke="var(--accent)" stroke-width="1">${RR(a.y0,a.z0,a.y1,a.z1)}</g>`;
  else if(a.kind==='sw')sv+=`<g fill="var(--reg)" stroke="var(--reg-line)" stroke-width="1">${RR(a.y0+5,a.z0,a.y1-5,a.z1,'rx="2"')}</g>`;
  else sv+=`<g fill="var(--${a.kind})" stroke="var(--${a.kind}-line)" stroke-width="1">${RR(a.y0,a.z0,a.y1,a.z1,'rx="2"')}</g>`});
@@ -857,6 +922,7 @@ out.innerHTML=!(RQ||RC||RT)?'':(RQ?tile('QTR height ≈',r1(qz0)+' mm',ok(qz0<=4
  if(G.rd){[1,-1].forEach(sg=>r+=RQ3(sg*g.wi,0,sg*g.wo,g.D,'rx="3" fill="var(--wheel)" stroke="var(--wheel-line)"'));
   if(st.pos==='above')g.motors.filter(q=>q.y===g.motors[0].y).forEach(({s})=>r+=RQ3(s*(g.wf-g.mo.L),g.hR-g.mo.r,s*g.wf,g.hR+g.mo.r,'rx="2" fill="var(--motor)" stroke="var(--motor-line)"'))}
  if(G.rb)r+=RQ3(-g.hw,g.dBot,g.hw,g.dTop,'fill="var(--body)" stroke="var(--body-line)"');
+ if(G.wall)r+=RQ3(-g.hw,g.dTop,g.hw,g.dTop+G.wall.H,'fill="var(--accent)" fill-opacity="0.3" stroke="var(--accent)"');
  items.forEach(a=>{if(a.kind==='pnl')return;r+=RQ3(a.x0,a.z0,a.x1,a.z1,a.kind==='lv2'?'fill="var(--body)" stroke="var(--accent)"':`rx="2" fill="var(--${a.kind})" stroke="var(--${a.kind}-line)" opacity="0.55"`)});
  if(PN){const z0=g.dTop,zt=z0+s4.ph,hw2=s4.pw/2;
   r+=`<path d="M${X3(-hw2+5)} ${Z3(zt)} V${Z3(zt+s4.hh)} H${X3(hw2-5)} V${Z3(zt)} M${X3(-hw2+15)} ${Z3(zt)} V${Z3(zt+s4.hh-10)} H${X3(hw2-15)} V${Z3(zt)}" fill="none" stroke="var(--pnl-line)" stroke-width="2"/>`;
@@ -872,7 +938,7 @@ out.innerHTML=!(RQ||RC||RT)?'':(RQ?tile('QTR height ≈',r1(qz0)+' mm',ok(qz0<=4
  else{let t=bad4.map(b=>`<strong class="bad">${b}</strong>`).join('<br>');if(watch4.length)t+=(t?'<br>':'')+watch4.map(w=>'<strong>Check:</strong> '+w).join('<br>');
   if(!t)t='<strong class="ok">No conflicts found.</strong> The power parts fit.';if(LV&&G.fit4>s4.gap)t+=`<br>Fit spacing would set ${G.fit4} mm.`;s4el.innerHTML=t;
   const b=items.find(a=>a.kind==='batt');
-  o4.innerHTML=(LV?tile('Second level underside ≈',r1(z2b)+' mm')+tile('Second level top ≈',r1(z2t)+' mm',ok(z2t<=225)):'')+(b?tile('Battery bottom ≈',r1(b.z0)+' mm',ok(b.z0>=10))+tile('Battery top ≈',r1(b.z1)+' mm',ok(b.z1<=225)):'')+(PN?tile('Handle top ≈',Math.round(g.dTop+s4.ph+s4.hh)+' mm',ok(g.dTop+s4.ph+s4.hh<=225)):'')+tile('Height ≈',Math.round(Ht)+' mm',ok(Ht<=225))}}
+  o4.innerHTML=(G.wall?tile('Wall',`${G.wall.H} mm tall · ${G.wall.ins.length} insert spots`)+tile('Ruthex M3 inserts',2*G.wall.ins.length+' (top + bottom)')+tile('Wall weight ≈',Math.round(G.wall.mass)+' g'):'')+(LV?tile('Second level underside ≈',r1(z2b)+' mm')+tile('Second level top ≈',r1(z2t)+' mm',ok(z2t<=225)):'')+(b?tile('Battery bottom ≈',r1(b.z0)+' mm',ok(b.z0>=10))+tile('Battery top ≈',r1(b.z1)+' mm',ok(b.z1<=225)):'')+(PN?tile('Handle top ≈',Math.round(g.dTop+s4.ph+s4.hh)+' mm',ok(g.dTop+s4.ph+s4.hh<=225)):'')+tile('Height ≈',Math.round(Ht)+' mm',ok(Ht<=225))}}
 {const el=$('status5'),o5=$('out5');
  if(!Object.values(R5).some(Boolean)){el.innerHTML='<span class="summary">Choose a part in this step to place it.</span>';o5.innerHTML=''}
  else{if(R5.drv&&!G.rd)watch5.push('Choose a drive in step 1 so the motor drivers have motors to sit next to.');
@@ -899,11 +965,49 @@ out.innerHTML=!(RQ||RC||RT)?'':(RQ?tile('QTR height ≈',r1(qz0)+' mm',ok(qz0<=4
    +tile('Weight on drive wheels, down ≈',pc(R6.dn),ok(R6.dn>0.005))+tile('Grip needed, down ≈',mu(R6.dn))}}
 persist();
 }
+/* ---------- print files: wall STL, plate DXF and STL ---------- */
+let MF=null;
+async function manifold(){if(MF)return MF;const mod=await import('https://cdn.jsdelivr.net/npm/manifold-3d@3.5.5/manifold.js');const w=await mod.default();w.setup();MF=w;return w}
+function saveBlob(name,data,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function stlBinary(m){const mesh=m.getMesh(),np=mesh.numProp,V=mesh.vertProperties,T=mesh.triVerts,n=T.length/3,buf=new ArrayBuffer(84+50*n),dv=new DataView(buf);dv.setUint32(80,n,true);
+ for(let i=0;i<n;i++){const o=84+50*i,p=[0,1,2].map(k=>[V[T[3*i+k]*np],V[T[3*i+k]*np+1],V[T[3*i+k]*np+2]]);
+  const u=[p[1][0]-p[0][0],p[1][1]-p[0][1],p[1][2]-p[0][2]],v=[p[2][0]-p[0][0],p[2][1]-p[0][1],p[2][2]-p[0][2]],c=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],l=Math.hypot(...c)||1;
+  c.forEach((x,k)=>dv.setFloat32(o+4*k,x/l,true));p.forEach((q,j)=>q.forEach((x,k)=>dv.setFloat32(o+12+12*j+4*k,x,true)))}
+ return buf}
+const fy=P=>P.map(([x,y])=>[x,-y]);
+const plateCuts=g=>{if(st.place==='outside')return[];const cx2=st.place==='wells'?g.hw+6:g.wo+3;return g.wheels.map(q=>{const xa=q.s*(g.wi-3),xb=q.s*cx2;return[Math.min(xa,xb),Math.max(xa,xb),q.y0-4,q.y1+4]})};
+const baseName=()=>(document.getElementById('rname').value.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'robot');
+async function wallSTL(){const W=G.wall;if(!W)return;const w=await manifold(),{Manifold,CrossSection}=w,H=W.H,cut=[];
+ let m=new CrossSection([fy(W.outer),fy(W.inner)],'EvenOdd').extrude(H);
+ W.arches.forEach(a=>{const hh=a.full?H+2:a.h;cut.push(Manifold.cube([a.x1-a.x0,a.y1-a.y0,hh+1]).translate([a.x0,-a.y1,-1]))});
+ const r=WALL.bore/2,rc=WALL.ch/2,cd=WALL.chd,dp=WALL.depth;
+ W.ins.forEach(([x,y])=>{const Y_=-y;
+  cut.push(Manifold.cylinder(dp+cd+1,r,r,40).translate([x,Y_,-1]),Manifold.cylinder(cd,rc,r,40).translate([x,Y_,0]),Manifold.cylinder(1,rc,rc,40).translate([x,Y_,-1]));
+  cut.push(Manifold.cylinder(dp+cd+1,r,r,40).translate([x,Y_,H-dp-cd]),Manifold.cylinder(cd,r,rc,40).translate([x,Y_,H-cd]),Manifold.cylinder(1,rc,rc,40).translate([x,Y_,H]))});
+ if(cut.length)m=m.subtract(Manifold.union(cut));
+ return m}
+async function plateSTL(t){const g=G,w=await manifold(),{Manifold,CrossSection}=w,cut=[];
+ let m=new CrossSection([fy(cleanPoly(outlinePts(g)))],'EvenOdd').extrude(t);
+ plateCuts(g).forEach(([x0,x1,y0,y1])=>cut.push(Manifold.cube([x1-x0,y1-y0,t+2]).translate([x0,-y1,-1])));
+ (G.wall?G.wall.ins:[]).forEach(([x,y])=>cut.push(Manifold.cylinder(t+2,WALL.hole/2,WALL.hole/2,32).translate([x,-y,-1])));
+ if(cut.length)m=m.subtract(Manifold.union(cut));return m}
+function plateDXF(){const g=G,P=fy(cleanPoly(outlinePts(g))),f=n=>n.toFixed(3),L=[];
+ const line=(a,b,ly)=>L.push('0','LINE','8',ly,'10',f(a[0]),'20',f(a[1]),'11',f(b[0]),'21',f(b[1]));
+ P.forEach((a,i)=>line(a,P[(i+1)%P.length],'OUTLINE'));
+ plateCuts(g).forEach(([x0,x1,y0,y1])=>{const Q=[[x0,-y0],[x1,-y0],[x1,-y1],[x0,-y1]];Q.forEach((a,i)=>line(a,Q[(i+1)%4],'WHEEL_CUTS'))});
+ (G.wall?G.wall.ins:[]).forEach(([x,y])=>L.push('0','CIRCLE','8','WALL_SCREW_HOLES','10',f(x),'20',f(-y),'40',f(WALL.hole/2)));
+ return ['0','SECTION','2','HEADER','9','$INSUNITS','70','4','0','ENDSEC','0','SECTION','2','ENTITIES',...L,'0','ENDSEC','0','EOF'].join('\n')+'\n'}
+async function runDL(btn,fn){const hint=document.getElementById('dl-hint');if(!G.wall){hint.textContent='Add the second level with a perimeter wall first.';return}
+ btn.disabled=true;hint.textContent='Building…';try{await fn();hint.textContent='Done. Check the file in your slicer or laser software before cutting.'}catch(e){hint.textContent='Could not build the file here: '+(e&&e.message?e.message:e)}btn.disabled=false}
+document.getElementById('dl-wall').addEventListener('click',e=>runDL(e.target,async()=>{const m=await wallSTL();saveBlob(`${baseName()}-wall-${G.wall.H}mm.stl`,stlBinary(m),'model/stl')}));
+document.getElementById('dl-p1').addEventListener('click',e=>runDL(e.target,async()=>{const m=await plateSTL(st.deck);saveBlob(`${baseName()}-base-plate-${st.deck}mm.stl`,stlBinary(m),'model/stl')}));
+document.getElementById('dl-p2').addEventListener('click',e=>runDL(e.target,async()=>{const m=await plateSTL(st4.t2);saveBlob(`${baseName()}-second-level-${st4.t2}mm.stl`,stlBinary(m),'model/stl')}));
+document.getElementById('dl-dxf').addEventListener('click',e=>runDL(e.target,async()=>saveBlob(`${baseName()}-plate-outline.dxf`,plateDXF(),'application/dxf')));
 /* ---------- save, export, import ---------- */
 const SAVE_KEY='lrq-sample-drive-bases-v2',DEF=JSON.parse(JSON.stringify(st)),DEF3=JSON.parse(JSON.stringify(st3)),DEF4=JSON.parse(JSON.stringify(st4)),DEF5=JSON.parse(JSON.stringify(st5));
 const RANGE={wb:[80,160],adj:[-9,20],deck:[1,12],cut:[0,30]};
 let ready=false;
-function snapshot(){return{page:'LRQ Sample Drive Bases',pageVersion:'1.13',saved:new Date().toISOString(),name:document.getElementById('rname').value.trim(),step:curStep,view:curView,rev:{...rev},st:{...st},st3:{...st3},st4:{...st4},st5:{...st5}}}
+function snapshot(){return{page:'LRQ Sample Drive Bases',pageVersion:'1.14',saved:new Date().toISOString(),name:document.getElementById('rname').value.trim(),step:curStep,view:curView,rev:{...rev},st:{...st},st3:{...st3},st4:{...st4},st5:{...st5}}}
 function persist(){if(!ready)return;try{localStorage.setItem(SAVE_KEY,JSON.stringify(snapshot()))}catch(e){}}
 function applySave(o){
  if(!o||typeof o!=='object'||!o.st||!o.st3)throw new Error('not a save');
@@ -915,7 +1019,7 @@ function applySave(o){
  Object.assign(st5,DEF5);if(o.st5&&typeof o.st5==='object'){for(const k in DEF5)if(k in o.st5&&typeof o.st5[k]===typeof DEF5[k])st5[k]=o.st5[k];
   for(const k in OPT5)if(!OPT5[k].some(([v])=>String(v)===String(st5[k])))st5[k]=DEF5[k];
   for(const k of ['tl','tw','th','tm','cs','cx','ch']){const el=document.getElementById('s5-'+k);if(!(st5[k]>=+el.min&&st5[k]<=+el.max))st5[k]=DEF5[k]}}
- Object.assign(st4,DEF4);if(o.st4&&typeof o.st4==='object'){for(const k in DEF4)if(k in o.st4&&typeof o.st4[k]===typeof DEF4[k])st4[k]=o.st4[k];
+ Object.assign(st4,DEF4);if(o.st4&&typeof o.st4==='object'){for(const k in DEF4)if(k in o.st4&&typeof o.st4[k]===typeof DEF4[k])st4[k]=o.st4[k];if(!('pwr' in o.st4))st4.pwr='pol';
   for(const k in OPT4)if(!OPT4[k].some(([v])=>String(v)===String(st4[k])))st4[k]=DEF4[k];
   for(const k of ['gap','by','bx','bl','bw','bh','bm','pw','ph','hh']){const el=document.getElementById('s4-'+k);if(!(st4[k]>=+el.min&&st4[k]<=+el.max))st4[k]=DEF4[k]}}
  for(const k in DEF3)if(k in o.st3&&typeof o.st3[k]===typeof DEF3[k]){
