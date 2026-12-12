@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>LRQ 00 Reference - Sample Drive Bases v1.14.1</title>
+<title>LRQ 00 Reference - Sample Drive Bases v1.15</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: two-step workbench — step 1 top view, step 2 side view; controls, scale drawing, readouts, notes */
@@ -109,7 +109,7 @@ button.fix{border-color:var(--accent);color:var(--accent);font-weight:500}
 
 <div class="wrap">
 <header>
-  <div class="code">LRQ 00 · REFERENCE · v1.14.1</div>
+  <div class="code">LRQ 00 · REFERENCE · v1.15</div>
   <h1>Sample drive bases</h1>
   <p>Work through the steps on the right. The page starts blank; each part appears in the drawing when you choose it, and the drawing keeps the whole robot. Step 1: lay out the drive base. Step 2: set casters, deck, and motor mount. Step 3: add the front sensors. Step 4: add a second level on standoffs or a printed perimeter wall, and place the battery, switch, and power module. Step 5: place the Teensy, motor drivers, IMU, mux, and color sensors. Step 6: check tipping and drive-wheel grip on a 25° ramp. Switch between top and side views at any time. Drawn to scale with Pololu 25D or 20D gearmotors.</p>
 </header>
@@ -181,14 +181,37 @@ button.fix{border-color:var(--accent);color:var(--accent);font-weight:500}
 <div class="controls">
   <div class="sub">1 · Line sensor · QTRX-MD-08A</div>
   <div class="row"><span class="l">Behind front edge</span><input type="range" id="qs" min="-25" max="100" step="1" oninput="s3('qs',+this.value)" aria-label="QTR center distance behind the front edge in millimetres"><span class="val" id="qsv"></span><span class="hint">negative = sticks out ahead</span></div>
+  <div class="row"><span class="l">Left / right</span><input type="range" id="qx" min="-60" max="60" step="1" oninput="s3('qx',+this.value)" aria-label="QTR center distance right of the robot centerline in millimetres"><span class="val" id="qxv"></span><span class="hint">+ = right of center</span></div>
+  <div class="row"><span class="l">Turn</span><input type="range" id="qr" min="-90" max="90" step="1" oninput="s3('qr',+this.value)" aria-label="QTR turn in degrees, clockwise seen from above"><span class="val" id="qrv"></span><span class="hint">+ = clockwise from above</span></div>
   <div class="row"><span class="l">Height off floor</span><input type="range" id="qh" min="2" max="45" step="0.5" oninput="s3('qh',+this.value)" aria-label="QTR sensor face height above the floor in millimetres"><span class="val" id="qhv"></span><span class="hint">Pololu: 10 mm best, 40 mm max</span></div>
   <div class="sub">2 · Camera · OpenMV RT1062</div>
   <div class="row"><span class="l">Behind front edge</span><input type="range" id="cs" min="-20" max="100" step="1" oninput="s3('cs',+this.value)" aria-label="Camera lens distance behind the front edge in millimetres"><span class="val" id="csv"></span><span class="hint">lens face</span></div>
+  <div class="row"><span class="l">Left / right</span><input type="range" id="cx3" min="-80" max="80" step="1" oninput="s3('cx3',+this.value)" aria-label="Camera lens distance right of the robot centerline in millimetres"><span class="val" id="cx3v"></span><span class="hint">+ = right of center</span></div>
+  <div class="row"><span class="l">Turn</span><input type="range" id="cr" min="-180" max="180" step="1" oninput="s3('cr',+this.value)" aria-label="Camera turn in degrees, clockwise seen from above"><span class="val" id="crv"></span><span class="hint">+ = looks to the right</span></div>
   <div class="row"><span class="l">Lens height</span><input type="range" id="ch" min="30" max="200" step="1" oninput="s3('ch',+this.value)" aria-label="Camera lens height above the floor in millimetres"><span class="val" id="chv"></span></div>
   <div class="row"><span class="l">Tilt down</span><input type="range" id="ct" min="0" max="90" step="1" oninput="s3('ct',+this.value)" aria-label="Camera tilt below horizontal in degrees"><span class="val" id="ctv"></span></div>
-  <div class="sub">3 · Distance sensors</div>
-  <div class="row"><span class="l">VL53L8CX height</span><input type="range" id="lh" min="10" max="150" step="1" oninput="s3('lh',+this.value)" aria-label="VL53L8CX center height above the floor in millimetres"><span class="val" id="lhv"></span><span class="hint">front edge, centered</span></div>
+  <div class="sub">3 · Distance sensor · VL53L8CX</div>
+  <div class="row"><span class="l">Behind front edge</span><input type="range" id="ls" min="-20" max="100" step="1" oninput="s3('ls',+this.value)" aria-label="VL53L8CX board back distance behind the front edge in millimetres"><span class="val" id="lsv"></span><span class="hint">0 = on the front edge</span></div>
+  <div class="row"><span class="l">Left / right</span><input type="range" id="lx" min="-80" max="80" step="1" oninput="s3('lx',+this.value)" aria-label="VL53L8CX distance right of the robot centerline in millimetres"><span class="val" id="lxv"></span><span class="hint">+ = right of center</span></div>
+  <div class="row"><span class="l">Turn</span><input type="range" id="lr" min="-180" max="180" step="1" oninput="s3('lr',+this.value)" aria-label="VL53L8CX turn in degrees, clockwise seen from above"><span class="val" id="lrv"></span><span class="hint">+ = looks to the right</span></div>
+  <div class="row"><span class="l">VL53L8CX height</span><input type="range" id="lh" min="10" max="150" step="1" oninput="s3('lh',+this.value)" aria-label="VL53L8CX center height above the floor in millimetres"><span class="val" id="lhv"></span></div>
+  <div class="sub">4 · Distance sensors · VL53L4CD</div>
   <div class="row"><span class="l">VL53L4CD spots</span><button id="l4f" onclick="s3('l4f',!st3.l4f)">Front</button><button id="l4l" onclick="s3('l4l',!st3.l4l)">Left side</button><button id="l4r" onclick="s3('l4r',!st3.l4r)">Right side</button></div>
+  <div id="l4f-rows">
+  <div class="row"><span class="l">Front: behind edge</span><input type="range" id="f4s" min="-20" max="100" step="1" oninput="s3('f4s',+this.value)" aria-label="Front VL53L4CD board back distance behind the front edge in millimetres"><span class="val" id="f4sv"></span><span class="hint">0 = on the front edge</span></div>
+  <div class="row"><span class="l">Front: left / right</span><input type="range" id="f4x" min="-80" max="80" step="1" oninput="s3('f4x',+this.value)" aria-label="Front VL53L4CD distance right of the robot centerline in millimetres"><span class="val" id="f4xv"></span><span class="hint">+ = right of center</span></div>
+  <div class="row"><span class="l">Front: turn</span><input type="range" id="f4r" min="-180" max="180" step="1" oninput="s3('f4r',+this.value)" aria-label="Front VL53L4CD turn in degrees, clockwise seen from above"><span class="val" id="f4rv"></span><span class="hint">+ = looks to the right</span></div>
+  </div>
+  <div id="l4l-rows">
+  <div class="row"><span class="l">Left: behind front edge</span><input type="range" id="l4ls" min="0" max="300" step="1" oninput="s3('l4ls',+this.value)" aria-label="Left VL53L4CD distance behind the front edge in millimetres"><span class="val" id="l4lsv"></span></div>
+  <div class="row"><span class="l">Left: in from edge</span><input type="range" id="l4li" min="0" max="80" step="1" oninput="s3('l4li',+this.value)" aria-label="Left VL53L4CD distance in from the left edge in millimetres"><span class="val" id="l4liv"></span><span class="hint">0 = on the edge</span></div>
+  <div class="row"><span class="l">Left: turn</span><input type="range" id="l4lr" min="-90" max="90" step="1" oninput="s3('l4lr',+this.value)" aria-label="Left VL53L4CD turn in degrees"><span class="val" id="l4lrv"></span><span class="hint">+ = toward the front</span></div>
+  </div>
+  <div id="l4r-rows">
+  <div class="row"><span class="l">Right: behind front edge</span><input type="range" id="l4rs" min="0" max="300" step="1" oninput="s3('l4rs',+this.value)" aria-label="Right VL53L4CD distance behind the front edge in millimetres"><span class="val" id="l4rsv"></span></div>
+  <div class="row"><span class="l">Right: in from edge</span><input type="range" id="l4ri" min="0" max="80" step="1" oninput="s3('l4ri',+this.value)" aria-label="Right VL53L4CD distance in from the right edge in millimetres"><span class="val" id="l4riv"></span><span class="hint">0 = on the edge</span></div>
+  <div class="row"><span class="l">Right: turn</span><input type="range" id="l4rr" min="-90" max="90" step="1" oninput="s3('l4rr',+this.value)" aria-label="Right VL53L4CD turn in degrees"><span class="val" id="l4rrv"></span><span class="hint">+ = toward the front</span></div>
+  </div>
   <div class="row"><span class="l">VL53L4CD height</span><input type="range" id="l4h" min="10" max="150" step="1" oninput="s3('l4h',+this.value)" aria-label="VL53L4CD center height above the floor in millimetres"><span class="val" id="l4hv"></span></div>
 </div>
 
@@ -306,6 +329,7 @@ button.fix{border-color:var(--accent);color:var(--accent);font-weight:500}
     <li>VL53L4CD: 18° field of view (ST). The board is not chosen yet; it is drawn at the size of Pololu carrier #3692 (12.7 × 17.8 × 2.2 mm) as an example. Side spots are drawn 30 mm behind the front edge.</li>
     <li>Step 3 checks are footprint checks from above plus the heights shown. Wires, headers, and sensor mounts are not drawn.</li>
     <li>Center of balance (⊕) is the weighted average of the parts drawn so far: motor #4805 101 g (Pololu), 70 × 8 mm wheel 14.2 g with tire (Pololu, 0.5 oz), hub #1081 3.2 g, bracket #2676 8.5 g, motor #3701 44 g, casters #955 29.8 g, #952 2.0 g, #950 0.85 g (Pololu, 1.05/0.07/0.03 oz), QTRX-MD-08A 3.1 g, OpenMV RT1062 20 g, VL53L8CX carrier 0.7 g, VL53L4CD carrier 0.5 g. Estimates: other wheel sizes scaled from the 70 × 8 mm wheel by diameter squared and width; printed mounts 15.7 g (25D) and 9.7 g (20D) from the STL volume at solid PLA (1.24 g/cm³), so a print with infill weighs less; deck densities acrylic 1.19 and 3D-printed 0.75 g/cm³ (typical values; a print depends on its infill). Each part counts at its own center. The battery, Teensy, motor drivers, and regulators are not placed yet, so the point will move when steps 4 and 5 add them.</li>
+    <li>Sensor placement (Step 3): every front sensor can move forward and back, left and right, and turn. Turn is in degrees, clockwise seen from above; the side VL53L4CDs turn toward the front for +. Each view cone and the camera floor view are drawn from where the sensor sits and the way it faces. The side view shows each view squeezed by how far the sensor is turned. Clashes with turned parts are checked using their turned outlines. The color sensors stay a mirrored pair facing down.</li>
     <li>Perimeter wall (Step 4, from the Vortex build): a printed wall 7 mm thick that follows the body outline and holds the second level, instead of four standoffs. Height is picked in 5 mm steps from 15 mm, because each face has an insert pocket. Pockets match the Vortex spec for Ruthex M3 tall inserts (5.7 mm long): a Ø4.0 bore 6.2 mm deep behind a 0.5 mm chamfer (Ø5.0 to Ø4.0), on both the bottom and top faces, at most about 50 mm apart along the wall. The base deck and second level get Ø3.4 mm clearance holes at the same spots; screws come up through the deck and down through the second level. The wall arches over each wheel opening, and over each motor mount when the wheels are outside and the motors sit above the deck, with 2 mm clearance; each arch has a rounded top that rises up to 6 mm above the clearance line, like a wheel well. A wall too short to keep 3 mm above an arch has a gap there instead, so it prints in pieces. The wall also leaves a gap for the control panel or an edge-mounted power switch. Weight uses 0.75 g/cm³, a typical infill value. Print files: the wall as STL, the deck outline as DXF (outline, wheel openings, and wall screw holes on separate layers, millimetres), and each plate as STL. The plate files hold only the outline, wheel openings, and wall screw holes; add the holes for mounts, casters, and boards in your CAD program. Check every file in a slicer or laser program before cutting.</li>
     <li>Power module: DFRobot DFR0205, 46 × 50 × 20 mm, mounting holes Ø3.2 mm at 39.5 × 44.5 mm (DFRobot wiki, Core Electronics). Its weight is not published; 15 g is an estimate. This season's class choice; the Pololu regulators stay as the other choice.</li>
     <li>Teensy carrier turn: 0° puts the Teensy's USB end toward the front, then 90° right, 180° back, 270° left. The USB end is marked in the top view.</li>
@@ -620,6 +644,9 @@ function offsetPoly(P,d){P=cleanPoly(P);const n=P.length,sg=polyArea(P)>0?1:-1,o
   if(Math.abs(den)<1e-9){out.push([b[0]+n1[0]*d,b[1]+n1[1]*d]);continue}
   const t=((p2[0]-p1[0])*d2[1]-(p2[1]-p1[1])*d2[0])/den;out.push([p1[0]+d1[0]*t,p1[1]+d1[1]*t])}
  return out}
+const boxP=b=>[[b.x0,b.y0],[b.x1,b.y0],[b.x1,b.y1],[b.x0,b.y1]];
+const satHit=(P,Q,tol)=>{for(const S of [P,Q])for(let i=0;i<S.length;i++){const a=S[i],b=S[(i+1)%S.length],n=[a[1]-b[1],b[0]-a[0]],l=Math.hypot(n[0],n[1])||1;
+  const pr=T=>T.map(q=>(q[0]*n[0]+q[1]*n[1])/l),A=pr(P),B=pr(Q);if(Math.min(Math.max(...A),Math.max(...B))-Math.max(Math.min(...A),Math.min(...B))<=tol)return false}return true};
 const inPoly=(P,x,y)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const [xi,yi]=P[i],[xj,yj]=P[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
 function buildWall(g,H,ctx){
  const outer=cleanPoly(outlinePts(g)),inner=offsetPoly(outer,WALL.T),mid=offsetPoly(outer,WALL.T/2),A=[],big=g.hw+20,c=WALL.clr;
@@ -639,7 +666,7 @@ function buildWall(g,H,ctx){
  A.forEach(a=>{const span=Math.min(a.y1-a.y0,a.x1-a.x0,60);vol-=span*WALL.T*(a.full?H:Math.min(a.h+a.rv*Math.PI/4,H))});
  return{outer,inner,mid,H,arches:A,ins,per,vol:Math.max(0,vol),mass:Math.max(0,vol)*WALL.dens/1000}}
 /* ---------- step 3: front sensors ---------- */
-const st3={qs:15,qh:10,cs:20,ch:120,ct:35,lh:40,l4h:30,l4f:true,l4l:false,l4r:false};
+const st3={qs:15,qh:10,cs:20,ch:120,ct:35,lh:40,l4h:30,l4f:true,l4l:false,l4r:false,qx:0,qr:0,cx3:0,cr:0,ls:0,lx:0,lr:0,f4s:0,f4x:20,f4r:0,l4ls:30,l4li:0,l4lr:0,l4rs:30,l4ri:0,l4rr:0};
 const QTR={w:61,d:20,t:3},CAM={h:45,w:36,d:29,hv:25.9,hh:32.95},L8={w:23,h:13,t:3,hf:22.5},L4={w:12.7,h:17.8,t:2.2,hf:9};
 const rad=a=>a*Math.PI/180;
 const st4={lv2:false,sup:'so',pwr:'dfr',gap:40,t2:3,bl:100,bw:34,bh:17,bm:100,bwhere:'base',bor:'cross',by:40,bx:0,sw:'rear',r5w:'base',r5:'fl',r3w:'base',r3:'fr',pnl:false,pw:80,ph:90,hh:25,tg:12,tj:'off'};
@@ -660,11 +687,12 @@ function fitSpacing(){if(G.fit4){st4.gap=G.fit4;draw3()}}
 for(const k in OPT4){const g=document.getElementById('g4-'+k);OPT4[k].forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.dataset.k4=k;b.dataset.v=String(v);b.onclick=()=>s4set(k,v);g.appendChild(b)})}
 ['bl','bw','bh','bm'].forEach(k=>document.getElementById('s4-'+k).addEventListener('input',e=>{const el=e.target,v=parseFloat(el.value);if(v>=+el.min&&v<=+el.max)s4set(k,v)}));
 ['g4-bwhere','g4-r5w','g4-r3w'].forEach(id=>{const s=document.createElement('span');s.className='hint';s.id=id+'-hint';document.getElementById(id).appendChild(s)});
-const L3={qs:'qtr',qh:'qtr',cs:'cam',ch:'cam',ct:'cam',lh:'tof',l4h:'tof',l4f:'tof',l4l:'tof',l4r:'tof'};
+const L3={qs:'qtr',qh:'qtr',qx:'qtr',qr:'qtr',cs:'cam',ch:'cam',ct:'cam',cx3:'cam',cr:'cam',lh:'tof',ls:'tof',lx:'tof',lr:'tof',l4h:'tof',l4f:'tof',l4l:'tof',l4r:'tof',f4s:'tof',f4x:'tof',f4r:'tof',l4ls:'tof',l4li:'tof',l4lr:'tof',l4rs:'tof',l4ri:'tof',l4rr:'tof'};
 function s3(k,v){st3[k]=v;rev[L3[k]]=true;draw3()}
 function draw3(){
 const $=id=>document.getElementById(id);
-[['qs',' mm'],['qh',' mm'],['cs',' mm'],['ch',' mm'],['ct','°'],['lh',' mm'],['l4h',' mm']].forEach(([k,u])=>{$(k).value=st3[k];$(k+'v').textContent=st3[k]+u});
+[['qs',' mm'],['qh',' mm'],['qx',' mm'],['qr','°'],['cs',' mm'],['ch',' mm'],['ct','°'],['cx3',' mm'],['cr','°'],['lh',' mm'],['ls',' mm'],['lx',' mm'],['lr','°'],['l4h',' mm'],['f4s',' mm'],['f4x',' mm'],['f4r','°'],['l4ls',' mm'],['l4li',' mm'],['l4lr','°'],['l4rs',' mm'],['l4ri',' mm'],['l4rr','°']].forEach(([k,u])=>{$(k).value=st3[k];$(k+'v').textContent=st3[k]+u});
+['l4f','l4l','l4r'].forEach(k=>$(k+'-rows').hidden=!st3[k]);
 ['l4f','l4l','l4r'].forEach(k=>$(k).classList.toggle('on',rev.tof&&st3[k]));
 document.querySelectorAll('button[data-k5]').forEach(b=>{const k=b.dataset.k5;b.classList.toggle('on',rev[L5K[k]]&&String(st5[k])===b.dataset.v);if(b.dataset.v==='lv2')b.style.opacity=st4.lv2?'':'0.45'});
 ['tl','tw','th','tm'].forEach(k=>{const el=$('s5-'+k);if(document.activeElement!==el)el.value=st5[k]});
@@ -687,47 +715,66 @@ if(st4.lv2&&st4.sup==='wall')st4.gap=Math.max(15,Math.min(100,Math.ceil(st4.gap/
 $('summary3').textContent=$('summary').textContent;
 const top=$('top3'),side=$('side3'),out=$('out3'),stat=$('status3');
 if(!G||G.bad){const m=`<text x="340" y="100" text-anchor="middle">${G&&G.bad?G.bad:''}</text>`;top.innerHTML=G&&G.topOnly?G.topOnly:m;side.innerHTML=m;document.getElementById('cgline').textContent='Center of balance needs the side view, so it is not shown for this layout.';out.innerHTML='';stat.innerHTML=G&&G.bad?G.bad:'';$('status4').textContent=G&&G.bad?G.bad:'';$('out4').innerHTML='';$('status6').textContent=G&&G.bad?G.bad:'';$('out6').innerHTML='';persist();return}
-const RQ=rev.qtr,RC=rev.cam,RT=rev.tof,f4=RT&&st3.l4f,l4=RT&&st3.l4l,r4=RT&&st3.l4r;
+const RQ=rev.qtr,RC=rev.cam,RT=rev.tof,f4=RT&&st3.l4f;
 const g=G,F=-g.L/2,Fc=F+(g.shape==='u'?g.nd:0),bad=[],watch=[];
 const X2=m=>340+m*2,Z2=z=>262-z*2;
 const RR=(x1,z1,x2,z2,a)=>`<rect x="${X2(Math.min(x1,x2))}" y="${Z2(Math.max(z1,z2))}" width="${Math.abs(x2-x1)*2}" height="${Math.abs(z2-z1)*2}" ${a||''}/>`;
 const pts=a=>a.map(([y,z])=>`${X2(y)},${Z2(z)}`).join(' ');
+/* placement: heading a in degrees, clockwise from forward (front is -y) */
+const HD=a=>[Math.sin(rad(a)),-Math.cos(rad(a))],RTv=a=>[Math.cos(rad(a)),Math.sin(rad(a))];
+const L2W=(o,a,u,v)=>{const r=RTv(a),d=HD(a);return[o[0]+u*r[0]+v*d[0],o[1]+u*r[1]+v*d[1]]};
+const W2L=(o,a,p)=>{const r=RTv(a),d=HD(a),dx=p[0]-o[0],dy=p[1]-o[1];return[dx*r[0]+dy*r[1],dx*d[0]+dy*d[1]]};
+const rectP=(o,a,u0,u1,v0,v1)=>[[u0,v0],[u1,v0],[u1,v1],[u0,v1]].map(([u,v])=>L2W(o,a,u,v));
+const bbox=P=>({x0:Math.min(...P.map(p=>p[0])),x1:Math.max(...P.map(p=>p[0])),y0:Math.min(...P.map(p=>p[1])),y1:Math.max(...P.map(p=>p[1]))});
+const edgePts=(P,n)=>{const o=[];for(let i=0;i<P.length;i++){const p0=P[i],p1=P[(i+1)%P.length];for(let k=0;k<n;k++)o.push([p0[0]+(p1[0]-p0[0])*k/n,p0[1]+(p1[1]-p0[1])*k/n])}return o};
+const inBeam=(o,a,hf,w,vmin,p)=>{const [u,v]=W2L(o,a,p);return v>vmin&&Math.abs(u)<=w/2+Math.max(0,v)*Math.tan(rad(hf))?{u,v}:null};
+const rayBox=(p,d,L,b)=>{let t0=0,t1=L;for(const i of [0,1]){const lo=i?b.y0:b.x0,hi=i?b.y1:b.x1;if(Math.abs(d[i])<1e-9){if(p[i]<lo||p[i]>hi)return false;continue}let e=(lo-p[i])/d[i],f=(hi-p[i])/d[i];if(e>f)[e,f]=[f,e];t0=Math.max(t0,e);t1=Math.min(t1,f);if(t0>t1)return false}return true};
+const wheelHit=(o,a,w,t,zlo)=>{if(!G.rd||zlo>=g.D)return null;const d=HD(a);for(const q of g.wheels){const b={x0:Math.min(q.s*g.wi,q.s*g.wo),x1:Math.max(q.s*g.wi,q.s*g.wo),y0:q.y0,y1:q.y1};
+ if([-w/2,0,w/2].some(u=>rayBox(L2W(o,a,u,-t),d,150,b)))return q.s<0?'left':'right'}return null};
 /* QTR */
-const qyc=Fc+st3.qs,qy0=qyc-QTR.d/2,qy1=qyc+QTR.d/2,qx=QTR.w/2,qz0=st3.qh,qz1=st3.qh+QTR.t;
+const qyc=Fc+st3.qs,qo=[st3.qx,qyc],qP=rectP(qo,st3.qr,-QTR.w/2,QTR.w/2,-QTR.d/2,QTR.d/2),qB=bbox(qP),qy0=qB.y0,qy1=qB.y1,qz0=st3.qh,qz1=st3.qh+QTR.t;
 const qUnder=qy1>Fc+0.5;
 if(RQ&&qz0>40)bad.push('The QTR is higher than Pololu’s 40 mm maximum sensing distance.');
 if(RQ&&qUnder&&qz1>g.dBot+0.05)bad.push(`The QTR top would be ${r1(qz1-g.dBot)} mm above the deck underside. Lower it, cut a slot, or move it ahead of the deck.`);
-if(RQ&&G.rd&&g.casters.some(([x,y])=>{const nx=Math.max(-qx,Math.min(qx,x)),ny=Math.max(qy0,Math.min(qy1,y));return Math.hypot(x-nx,y-ny)<g.cs.f/2}))bad.push('The QTR overlaps a caster. Move it forward or back.');
-if(RQ&&G.rd&&st.pos!=='above'&&g.motors.some(({s,y})=>{const a=s*(g.wf-g.mo.L),b=s*(g.wf+g.mo.sh);return Math.min(a,b)<qx&&Math.max(a,b)>-qx&&y-g.mo.r<qy1&&y+g.mo.r>qy0}))bad.push('The QTR overlaps a motor mounted under the deck.');
+if(RQ&&G.rd&&g.casters.some(([x,y])=>{const [u,v]=W2L(qo,st3.qr,[x,y]),nu=Math.max(-QTR.w/2,Math.min(QTR.w/2,u)),nv=Math.max(-QTR.d/2,Math.min(QTR.d/2,v));return Math.hypot(u-nu,v-nv)<g.cs.f/2}))bad.push('The QTR overlaps a caster. Move it forward or back.');
+if(RQ&&G.rd&&st.pos!=='above'&&g.motors.some(({s,y})=>{const a=s*(g.wf-g.mo.L),b=s*(g.wf+g.mo.sh);return satHit(qP,boxP({x0:Math.min(a,b),x1:Math.max(a,b),y0:y-g.mo.r,y1:y+g.mo.r}),0)}))bad.push('The QTR overlaps a motor mounted under the deck.');
 if(RQ&&qz0<10)watch.push(`The QTR face is ${r1(qz0)} mm off the floor, below the 10 mm speed-bump height, so a bump can hit it before the wheels climb.`);
 const qAhead=g.cy-qyc;
 /* camera */
 const t=rad(st3.ct),u=[-Math.cos(t),-Math.sin(t)],p=[-Math.sin(t),Math.cos(t)];
-const yL=Fc+st3.cs,zL=st3.ch,hh=CAM.h/2;
+const yL=Fc+st3.cs,zL=st3.ch,hh=CAM.h/2,co=[st3.cx3,yL],cA=st3.cr,cC=Math.cos(rad(cA));
 const fc=[[yL+hh*p[0],zL+hh*p[1]],[yL-hh*p[0],zL-hh*p[1]]];
 const cor=[...fc,...fc.slice().reverse().map(([y,z])=>[y-CAM.d*u[0],z-CAM.d*u[1]])];
-const cz0=Math.min(...cor.map(c=>c[1])),cz1=Math.max(...cor.map(c=>c[1])),cy0=Math.min(...cor.map(c=>c[0])),cy1=Math.max(...cor.map(c=>c[0]));
+const cz0=Math.min(...cor.map(c=>c[1])),cz1=Math.max(...cor.map(c=>c[1])),cvF=yL-Math.min(...cor.map(c=>c[0])),cvB=yL-Math.max(...cor.map(c=>c[0]));
+const cP=rectP(co,cA,-CAM.w/2,CAM.w/2,cvB,cvF),cB=bbox(cP),cy0=cB.y0,cy1=cB.y1;
 if(RC&&cz1>225)bad.push(`The camera top is ${Math.round(cz1)} mm up, over the 225 mm height target.`);
 if(RC&&G.rb&&cy1>Fc&&cy0<g.L/2&&cz0<g.dTop)bad.push('The camera dips into the deck. Raise it or tilt it less.');
-if(RC&&RQ&&cz0<qz1+1&&cy0<qy1&&cy1>qy0)bad.push('The camera runs into the QTR.');
+if(RC&&RQ&&cz0<qz1+1&&satHit(cP,qP,0))bad.push('The camera runs into the QTR.');
 const p1=st3.ct+CAM.hv,p2=st3.ct-CAM.hv;
 const dN=zL/Math.tan(rad(p1)),dF=p2<=0.01?Infinity:zL/Math.tan(rad(p2));
 const halfW=d=>{const ph=Math.atan2(zL,d);return Math.hypot(zL,d)*Math.cos(ph-t)*Math.tan(rad(CAM.hh))};
-const aN=dN-st3.cs,aF=dF-st3.cs;
+const aN=dN*cC-st3.cs,aF=dF===Infinity?Infinity:dF*cC-st3.cs;
 if(RC&&aN<0)watch.push('The bottom of the camera image looks back under the robot, so the deck or QTR may fill part of the picture.');
 if(RC&&dF===Infinity)watch.push('The top of the camera image is above the horizon. Tilt down more to keep the picture on the floor.');
 /* VL53L8CX */
-const lz=st3.lh,ly=Fc-L8.t,tan8=Math.tan(rad(L8.hf)),l8floor=lz/tan8;
-if(RT&&RQ&&qy0<ly&&lz-(ly-qy0)*tan8<=qz1)bad.push('The QTR sticks out into the VL53L8CX’s view and will read as an obstacle.');
-if(RT&&RC&&cy0<Fc&&cz0<lz+L8.h/2&&cz1>lz-L8.h/2)bad.push('The camera sits in front of the VL53L8CX.');
+const lA=st3.lr,lo=L2W([st3.lx,Fc+st3.ls],lA,0,L8.t),lP=rectP(lo,lA,-L8.w/2,L8.w/2,-L8.t,0),lBB=bbox(lP);
+const lz=st3.lh,ly=lo[1],tan8=Math.tan(rad(L8.hf)),l8floor=lz/tan8;
+if(RT&&RQ&&edgePts(qP,8).some(q=>{const b=inBeam(lo,lA,L8.hf,L8.w,0,q);return b&&lz-b.v*tan8<=qz1}))bad.push('The QTR sticks out into the VL53L8CX’s view and will read as an obstacle.');
+if(RT&&RC&&cz0<lz+L8.h/2&&cz1>lz-L8.h/2&&edgePts(cP,6).some(q=>inBeam(lo,lA,L8.hf,L8.w,-L8.t,q)))bad.push('The camera sits in front of the VL53L8CX.');
+if(RT){const wh=wheelHit(lo,lA,L8.w,L8.t,lz-L8.h/2);if(wh)bad.push(`The VL53L8CX looks into the ${wh} wheel. Move it up or turn it.`)}
 /* VL53L4CD */
-const tan4=Math.tan(rad(L4.hf)),l4z=st3.l4h,l4floor=l4z/tan4,yS=F+30;
+const tan4=Math.tan(rad(L4.hf)),l4z=st3.l4h,l4floor=l4z/tan4;
 const polyHalf=(P,y)=>{let m=0;for(let i=0;i<P.length;i++){const [x1,y1]=P[i],[x2,y2]=P[(i+1)%P.length];if((y-y1)*(y-y2)<=0&&y1!==y2)m=Math.max(m,Math.abs(x1+(x2-x1)*(y-y1)/(y2-y1)))}return m};
-const xe=g.poly?polyHalf(g.poly,yS):g.shape==='round'?Math.sqrt(Math.max(0,g.hw*g.hw-yS*yS)):g.hw;
-const any4=f4||l4||r4;
-if(RC&&f4&&cy0<Fc&&cz0<l4z+L4.h/2&&cz1>l4z-L4.h/2)bad.push('The camera sits in front of the front VL53L4CD.');
-[['l4l',-1,'left'],['l4r',1,'right']].forEach(([k,s,n])=>{if(!(RT&&st3[k])||!G.rd)return;
- if(g.wheels.some(q=>q.s===s&&g.wo>xe&&yS>=q.y0-6.35&&yS<=q.y1+6.35&&l4z-L4.h/2<g.D))bad.push(`The ${n} VL53L4CD is behind the ${n} wheel. Move it up or choose another spot.`)});
+const xeAt=y=>g.poly?polyHalf(g.poly,y):g.shape==='round'?Math.sqrt(Math.max(0,g.hw*g.hw-y*y)):g.hw;
+const L4S=[];
+if(f4)L4S.push({k:'front',a:st3.f4r,b:[st3.f4x,Fc+st3.f4s]});
+[['l4l',-1,'left','l4ls','l4li','l4lr'],['l4r',1,'right','l4rs','l4ri','l4rr']].forEach(([k,sg,n,ks,ki,kr])=>{if(!(RT&&st3[k]))return;const y=F+st3[ks];
+ L4S.push({k:n,side:sg,y,a:sg<0?-90+st3[kr]:90-st3[kr],b:[sg*(xeAt(y)-st3[ki]),y]})});
+L4S.forEach(q=>{q.name=`${q.k} VL53L4CD`;q.o=L2W(q.b,q.a,0,L4.t);q.P=rectP(q.o,q.a,-L4.w/2,L4.w/2,-L4.t,0);q.B=bbox(q.P);q.c=Math.cos(rad(q.a))});
+const any4=L4S.length>0;
+L4S.forEach(q=>{if(RC&&cz0<l4z+L4.h/2&&cz1>l4z-L4.h/2&&edgePts(cP,6).some(pt=>inBeam(q.o,q.a,L4.hf,L4.w,-L4.t,pt)))bad.push(`The camera sits in front of the ${q.name}.`)});
+L4S.forEach(q=>{if(q.side&&(q.y<F||q.y>g.L/2))bad.push(`The ${q.k} VL53L4CD is past the ${q.y>g.L/2?'back':'front'} end of the robot. Move it along the side.`);
+ else{const wh=wheelHit(q.o,q.a,L4.w,L4.t,l4z-L4.h/2);if(wh)bad.push(q.side&&wh===q.k?`The ${q.k} VL53L4CD is behind the ${q.k} wheel. Move it up or choose another spot.`:`The ${q.name} looks into the ${wh} wheel. Move it up or turn it.`)}});
 if(any4&&l4z+L4.h/2>225)bad.push('A VL53L4CD is over the 225 mm height target.');
 /* ---------- step 4: power and second level ---------- */
 const s4=st4,RB4=rev.batt,RS4=rev.sw,RG4=rev.reg,LV=s4.lv2;
@@ -761,10 +808,10 @@ const obs=[];
 if(G.rd){g.motors.forEach(({s,y})=>obs.push({name:'motors',x0:Math.min(s*(g.wf-g.mo.L),s*(g.wf+2)),x1:Math.max(s*(g.wf-g.mo.L),s*(g.wf+2)),y0:y-g.mo.r,y1:y+g.mo.r,z0:g.mBot,z1:g.mTop}));
  g.wheels.forEach(q=>obs.push({name:'wheels',x0:Math.min(q.s*g.wi,q.s*g.wo),x1:Math.max(q.s*g.wi,q.s*g.wo),y0:q.y0,y1:q.y1,z0:0,z1:g.D}));
  g.casters.forEach(([x,y])=>obs.push({name:'casters',x0:x-g.cs.f/2,x1:x+g.cs.f/2,y0:y-g.cs.f/2,y1:y+g.cs.f/2,z0:g.dBot-G.Hc,z1:g.dBot}))}
-if(RQ)obs.push({name:'line sensor',x0:-qx,x1:qx,y0:qy0,y1:qy1,z0:qz0,z1:qz1});
-if(RC)obs.push({name:'camera',x0:-CAM.w/2,x1:CAM.w/2,y0:cy0,y1:cy1,z0:cz0,z1:cz1});
+if(RQ)obs.push({name:'line sensor',...qB,z0:qz0,z1:qz1,poly:qP});
+if(RC)obs.push({name:'camera',...cB,z0:cz0,z1:cz1,poly:cP});
 if(G.rb)obs.push({name:'base deck',x0:-g.hw,x1:g.hw,y0:-g.L/2,y1:g.L/2,z0:g.dBot,z1:g.dTop});
-const ov=(a,b)=>a.x0<b.x1-0.5&&a.x1>b.x0+0.5&&a.y0<b.y1-0.5&&a.y1>b.y0+0.5&&a.z0<b.z1-0.5&&a.z1>b.z0+0.5;
+const ov=(a,b)=>a.z0<b.z1-0.5&&a.z1>b.z0+0.5&&(a.poly||b.poly?satHit(a.poly||boxP(a),b.poly||boxP(b),0.5):a.x0<b.x1-0.5&&a.x1>b.x0+0.5&&a.y0<b.y1-0.5&&a.y1>b.y0+0.5);
 const bad4=[],watch4=[],bad5=[],watch5=[];
 items.forEach((a,i)=>{const hits=new Set();
  obs.forEach(b=>{if(a.kind==='lv2'&&b.name==='wheels'&&st.place!=='outside')return;if(ov(a,b))hits.add(b.name)});
@@ -791,31 +838,26 @@ if(PN){const m=6,tg=s4.tg,ow=35.6,oh=33.5,row=[['switch',20],['start',tg],['usb'
  const re=hwAt(g.L/2-1);if(G.rb&&s4.pw/2>re+0.5)watch4.push(`The control panel is wider than the back edge of the deck (${Math.round(2*re)} mm there).`)}
 const top4=Math.max(0,...items.map(a=>a.z1),PN?g.dTop+s4.ph+s4.hh:0);
 /* extents */
-const ext=[];if(RQ)ext.push([qx,qy0],[qx,qy1]);if(RC)ext.push([CAM.w/2,cy0],[CAM.w/2,cy1]);if(RT)ext.push([L8.w/2,ly]);
-if(f4)ext.push([20+L4.w/2,Fc-L4.t]);
-if(l4||r4)ext.push([xe+L4.t,yS-L4.w/2],[xe+L4.t,yS+L4.w/2]);
+const ext=[],sensP=[];if(RQ)sensP.push(qP);if(RC)sensP.push(cP);if(RT)sensP.push(lP);L4S.forEach(q=>sensP.push(q.P));
+sensP.forEach(P=>P.forEach(([x,y])=>ext.push([Math.abs(x),y])));
 items.forEach(a=>{if(a.kind!=='lv2')ext.push([Math.max(Math.abs(a.x0),Math.abs(a.x1)),a.y0],[Math.max(Math.abs(a.x0),Math.abs(a.x1)),a.y1])});
 let SR3=g.SR;ext.forEach(([x,y])=>SR3=Math.max(SR3,Math.hypot(x,y-g.cy)));
-const front=Math.min(F,...items.filter(a=>a.kind!=='lv2').map(a=>a.y0),RQ?qy0:F,RC?cy0:F,RT?ly:F,f4?Fc-L4.t:F),len=g.L/2-front;
-const Wd=Math.round(Math.max(g.W,...items.filter(a=>a.kind!=='lv2').map(a=>2*Math.max(Math.abs(a.x0),Math.abs(a.x1))),l4||r4?2*(xe+L4.t):0,RQ?2*qx:0,RC?CAM.w:0));
+const front=Math.min(F,...items.filter(a=>a.kind!=='lv2').map(a=>a.y0),...sensP.map(P=>Math.min(...P.map(q=>q[1])))),len=g.L/2-front;
+const Wd=Math.round(Math.max(g.W,...items.filter(a=>a.kind!=='lv2').map(a=>2*Math.max(Math.abs(a.x0),Math.abs(a.x1))),...sensP.map(P=>2*Math.max(...P.map(q=>Math.abs(q[0]))))));
 const Ht=Math.max(g.stackTop,top4,RC?cz1:0,RT?lz+L8.h/2:0,any4?l4z+L4.h/2:0);
 /* top view */
 let h=g.hBase;
 if(G.rb||G.rd||RQ||RC||RT)[-112.5,112.5].forEach(x=>h+=`<line x1="${X(x)}" y1="-270" x2="${X(x)}" y2="12" stroke="var(--limit)" stroke-width="1" stroke-dasharray="6 4"/>`);
 if(RC&&dN<Math.min(dF,700)){const dFF=Math.min(dF,700),wN=halfW(dN),wF=halfW(dFF);
- h+=`<polygon points="${X(-wN)},${Y(yL-dN)} ${X(wN)},${Y(yL-dN)} ${X(wF)},${Y(yL-dFF)} ${X(-wF)},${Y(yL-dFF)}" fill="var(--accent)" fill-opacity="0.10" stroke="var(--accent)" stroke-width="1" stroke-dasharray="4 3"/>`}
-const cone=(x,y,dx,dy,a,c)=>{const L=300,ca=Math.cos(rad(a)),sa=Math.sin(rad(a));
- return [[dx*ca-dy*sa,dx*sa+dy*ca],[dx*ca+dy*sa,-dx*sa+dy*ca]].map(([vx,vy])=>`<line x1="${X(x)}" y1="${Y(y)}" x2="${X(x+vx*L)}" y2="${Y(y+vy*L)}" stroke="${c}" stroke-width="1" stroke-dasharray="2 3"/>`).join('')};
-if(RT)h+=cone(0,ly,0,-1,L8.hf,'var(--tof-line)');
-if(f4)h+=cone(20,Fc-L4.t,0,-1,L4.hf,'var(--tof-line)');
-if(l4)h+=cone(-xe-L4.t,yS,-1,0,L4.hf,'var(--tof-line)');
-if(r4)h+=cone(xe+L4.t,yS,1,0,L4.hf,'var(--tof-line)');
-h+=`<g fill="var(--sensor)" stroke="var(--sensor-line)" stroke-width="0.8">${RQ?R(-qx,qy0,qx,qy1,'rx="1.5"'):''}${RC?R(-CAM.w/2,cy0,CAM.w/2,cy1,'rx="2" fill-opacity="0.85"'):''}</g>`;
-h+=`<g fill="var(--sensor-line)">${RQ?[-28,-20,-12,-4,4,12,20,28].map(x=>`<circle cx="${X(x)}" cy="${Y(qyc)}" r="1.8"/>`).join(''):''}${RC?`<circle cx="${X(0)}" cy="${Y(cy0)+4}" r="4"/>`:''}</g>`;
-let tb=RT?R(-L8.w/2,ly,L8.w/2,Fc):'';
-if(f4)tb+=R(20-L4.w/2,Fc-L4.t,20+L4.w/2,Fc);
-if(l4)tb+=R(-xe-L4.t,yS-L4.w/2,-xe,yS+L4.w/2);
-if(r4)tb+=R(xe,yS-L4.w/2,xe+L4.t,yS+L4.w/2);
+ h+=`<polygon points="${[[-wN,dN],[wN,dN],[wF,dFF],[-wF,dFF]].map(([uu,vv])=>{const q=L2W(co,cA,uu,vv);return X(q[0])+','+Y(q[1])}).join(' ')}" fill="var(--accent)" fill-opacity="0.10" stroke="var(--accent)" stroke-width="1" stroke-dasharray="4 3"/>`}
+const cone=(o,a,hf,c)=>{const L=300;return [a-hf,a+hf].map(b=>{const d=HD(b);return `<line x1="${X(o[0])}" y1="${Y(o[1])}" x2="${X(o[0]+d[0]*L)}" y2="${Y(o[1]+d[1]*L)}" stroke="${c}" stroke-width="1" stroke-dasharray="2 3"/>`}).join('')};
+const ptsT=P=>P.map(([x,y])=>`${X(x)},${Y(y)}`).join(' ');
+if(RT)h+=cone(lo,lA,L8.hf,'var(--tof-line)');
+L4S.forEach(q=>h+=cone(q.o,q.a,L4.hf,'var(--tof-line)'));
+h+=`<g fill="var(--sensor)" stroke="var(--sensor-line)" stroke-width="0.8">${RQ?R(st3.qx-QTR.w/2,qyc-QTR.d/2,st3.qx+QTR.w/2,qyc+QTR.d/2,`rx="1.5" transform="rotate(${st3.qr} ${X(st3.qx)} ${Y(qyc)})"`):''}${RC?R(st3.cx3-CAM.w/2,yL-cvF,st3.cx3+CAM.w/2,yL-cvB,`rx="2" fill-opacity="0.85" transform="rotate(${cA} ${X(st3.cx3)} ${Y(yL)})"`):''}</g>`;
+h+=`<g fill="var(--sensor-line)">${RQ?[-28,-20,-12,-4,4,12,20,28].map(x=>{const q=L2W(qo,st3.qr,x,0);return `<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="1.8"/>`}).join(''):''}${RC?(()=>{const q=L2W(co,cA,0,cvF-4/S);return `<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="4"/>`})():''}</g>`;
+let tb=RT?`<polygon points="${ptsT(lP)}"/>`:'';
+L4S.forEach(q=>tb+=`<polygon points="${ptsT(q.P)}"/>`);
 h+=`<g fill="var(--tof)" stroke="var(--tof-line)" stroke-width="0.8">${tb}</g>`;
 let lyy=-250;const lx=500;
 [RQ&&['var(--sensor)','var(--sensor-line)','QTRX line sensor'],RC&&['var(--sensor)','var(--sensor-line)','OpenMV RT1062 footprint'],RT&&['var(--tof)','var(--tof-line)','VL53L8CX / VL53L4CD']].filter(Boolean).forEach(([f,s,tx])=>{h+=`<rect x="${lx}" y="${lyy-8}" width="16" height="16" rx="3" fill="${f}" stroke="${s}" stroke-width="0.6"/><text x="${lx+24}" y="${lyy}" dominant-baseline="central">${tx}</text>`;lyy+=26});
@@ -855,10 +897,11 @@ if(G.rb){let A0=g.shape==='round'?Math.PI*g.hw*g.hw:2*g.hw*g.L,My0=0;
  add(A*st.deck*DENS[st.mat]/1000,0,My/A,(g.dBot+g.dTop)/2);
  if(LV)add(A*s4.t2*DENS[st.mat]/1000,0,My/A,(z2b+z2t)/2);if(G.wall)add(G.wall.mass,0,My/A,g.dTop+G.wall.H/2)}
 items.forEach(a=>{if(a.m)add(a.m,(a.x0+a.x1)/2,(a.y0+a.y1)/2,(a.z0+a.z1)/2)});
-if(RQ)add(3.1,0,qyc,qz0+QTR.t/2);
-if(RC)add(20,0,cor.reduce((a,c)=>a+c[0],0)/4,cor.reduce((a,c)=>a+c[1],0)/4);
-if(RT)add(0.7,0,ly+L8.t/2,lz);
-if(f4)add(0.5,20,Fc-L4.t/2,l4z);if(l4)add(0.5,-xe-L4.t/2,yS,l4z);if(r4)add(0.5,xe+L4.t/2,yS,l4z);
+const ctr=P=>[P.reduce((a,q)=>a+q[0],0)/P.length,P.reduce((a,q)=>a+q[1],0)/P.length];
+if(RQ)add(3.1,st3.qx,qyc,qz0+QTR.t/2);
+if(RC){const q=L2W(co,cA,0,yL-cor.reduce((a,c)=>a+c[0],0)/4);add(20,q[0],q[1],cor.reduce((a,c)=>a+c[1],0)/4)}
+if(RT){const q=ctr(lP);add(0.7,q[0],q[1],lz)}
+L4S.forEach(s4q=>{const q=ctr(s4q.P);add(0.5,q[0],q[1],l4z)});
 const Mt=pts3.reduce((a,p)=>a+p[0],0),cg=[1,2,3].map(i=>pts3.reduce((a,p)=>a+p[0]*p[i],0)/Mt);
 if(Mt>0)h+=cgSym(X(cg[0]),Y(cg[1]));
 const dAx=cg[1]-g.cy,axN=st.drive==='2wd'?'drive axle':'wheelbase center';
@@ -882,17 +925,18 @@ top.innerHTML=h;
 /* side view */
 let sv=g.gBase;
 if(G.rb||G.rd||RQ||RC||RT)sv+=`<line x1="20" y1="${Z2(225)}" x2="660" y2="${Z2(225)}" stroke="var(--limit)" stroke-width="1" stroke-dasharray="4 3"/><text x="660" y="${Z2(225)+15}" text-anchor="end">225 mm height target</text>`;
-const ray=(y,z,ang,c,dash)=>{const a=rad(ang);let ex,ez;if(Math.sin(a)>0.001){const d=z/Math.tan(a);ex=y-d;ez=0}else{ex=y-500*Math.cos(a);ez=z-500*Math.sin(a)}
+const ray=(y,z,ang,c,dash,k=1)=>{const a=rad(ang);let ex,ez;if(Math.sin(a)>0.001){const d=z/Math.tan(a);ex=y-d*k;ez=0}else{ex=y-500*Math.cos(a)*k;ez=z-500*Math.sin(a)}
  return `<line x1="${X2(y)}" y1="${Z2(z)}" x2="${X2(ex)}" y2="${Z2(ez)}" stroke="${c}" stroke-width="1" stroke-dasharray="${dash}"/>`};
-if(RC)sv+=ray(yL,zL,p1,'var(--accent)','4 3')+ray(yL,zL,p2,'var(--accent)','4 3');
-if(RT)sv+=ray(ly,lz,L8.hf,'var(--tof-line)','2 3')+ray(ly,lz,-L8.hf,'var(--tof-line)','2 3');
-if(f4)sv+=ray(Fc-L4.t,l4z,L4.hf,'var(--tof-line)','2 3')+ray(Fc-L4.t,l4z,-L4.hf,'var(--tof-line)','2 3');
+if(RC&&Math.abs(cC)>0.2)sv+=ray(yL,zL,p1,'var(--accent)','4 3',cC)+ray(yL,zL,p2,'var(--accent)','4 3',cC);
+const lC=Math.cos(rad(lA));if(RT&&Math.abs(lC)>0.2)sv+=ray(ly,lz,L8.hf,'var(--tof-line)','2 3',lC)+ray(ly,lz,-L8.hf,'var(--tof-line)','2 3',lC);
+L4S.forEach(q=>{if(Math.abs(q.c)>0.2)sv+=ray(q.o[1],l4z,L4.hf,'var(--tof-line)','2 3',q.c)+ray(q.o[1],l4z,-L4.hf,'var(--tof-line)','2 3',q.c)});
+const hull=Q=>{Q=Q.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),lo2=[],up=[];for(const q of Q){while(lo2.length>1&&cr(lo2[lo2.length-2],lo2[lo2.length-1],q)<=0)lo2.pop();lo2.push(q)}for(const q of Q.slice().reverse()){while(up.length>1&&cr(up[up.length-2],up[up.length-1],q)<=0)up.pop();up.push(q)}return lo2.slice(0,-1).concat(up.slice(0,-1))};
+const camSide=hull(cor.flatMap(([y,z])=>[-CAM.w/2,CAM.w/2].map(uu=>[L2W(co,cA,uu,yL-y)[1],z])));
 if(RQ&&G.rb&&qUnder&&qz1<g.dBot)sv+=`<g stroke="var(--body-line)" stroke-width="1" stroke-dasharray="2 2">${[qy0+3,qy1-3].map(y=>`<line x1="${X2(y)}" y1="${Z2(qz1)}" x2="${X2(y)}" y2="${Z2(g.dBot)}"/>`).join('')}</g>`;
-sv+=`<g fill="var(--sensor)" stroke="var(--sensor-line)" stroke-width="0.8">${RQ?RR(qy0,qz0,qy1,qz1):''}${RC?`<polygon points="${pts(cor)}"/>`:''}</g>`;
+sv+=`<g fill="var(--sensor)" stroke="var(--sensor-line)" stroke-width="0.8">${RQ?RR(qy0,qz0,qy1,qz1):''}${RC?`<polygon points="${pts(camSide)}"/>`:''}</g>`;
 if(RC)sv+=`<circle cx="${X2(yL)}" cy="${Z2(zL)}" r="5" fill="var(--sensor-line)"/>`;
-let ts=RT?RR(ly,lz-L8.h/2,Fc,lz+L8.h/2):'';
-if(f4)ts+=RR(Fc-L4.t,l4z-L4.h/2,Fc,l4z+L4.h/2);
-if(r4)ts+=RR(yS-L4.w/2,l4z-L4.h/2,yS+L4.w/2,l4z+L4.h/2);
+let ts=RT?RR(lBB.y0,lz-L8.h/2,lBB.y1,lz+L8.h/2):'';
+L4S.forEach(q=>{if(q.k!=='left')ts+=RR(q.B.y0,l4z-L4.h/2,q.B.y1,l4z+L4.h/2)});
 sv+=`<g fill="var(--tof)" stroke="var(--tof-line)" stroke-width="0.8">${ts}</g>`;
 if(LV&&G.wall){const W=G.wall,ra=W.arches.filter(a=>a.x0+a.x1>0);
  sv+=`<defs><mask id="wm3"><rect x="0" y="0" width="680" height="600" fill="#fff"/>${ra.map(a=>RR(a.y0,g.dTop-1,a.y1,g.dTop+(a.full?W.H+1:a.h),'fill="#000"')+(a.full?'':`<ellipse cx="${X2((a.y0+a.y1)/2)}" cy="${Z2(g.dTop+a.h)}" rx="${(a.y1-a.y0)}" ry="${a.rv*2}" fill="#000"/>`)).join('')}</mask></defs><g mask="url(#wm3)" fill="var(--accent)" fill-opacity="0.35" stroke="var(--accent)" stroke-width="1">${RR(-g.L/2,g.dTop,g.L/2,z2b)}</g>`}
@@ -1007,7 +1051,7 @@ document.getElementById('dl-dxf').addEventListener('click',e=>runDL(e.target,asy
 const SAVE_KEY='lrq-sample-drive-bases-v2',DEF=JSON.parse(JSON.stringify(st)),DEF3=JSON.parse(JSON.stringify(st3)),DEF4=JSON.parse(JSON.stringify(st4)),DEF5=JSON.parse(JSON.stringify(st5));
 const RANGE={wb:[80,160],adj:[-9,20],deck:[1,12],cut:[0,30]};
 let ready=false;
-function snapshot(){return{page:'LRQ Sample Drive Bases',pageVersion:'1.14.1',saved:new Date().toISOString(),name:document.getElementById('rname').value.trim(),step:curStep,view:curView,rev:{...rev},st:{...st},st3:{...st3},st4:{...st4},st5:{...st5}}}
+function snapshot(){return{page:'LRQ Sample Drive Bases',pageVersion:'1.15',saved:new Date().toISOString(),name:document.getElementById('rname').value.trim(),step:curStep,view:curView,rev:{...rev},st:{...st},st3:{...st3},st4:{...st4},st5:{...st5}}}
 function persist(){if(!ready)return;try{localStorage.setItem(SAVE_KEY,JSON.stringify(snapshot()))}catch(e){}}
 function applySave(o){
  if(!o||typeof o!=='object'||!o.st||!o.st3)throw new Error('not a save');
