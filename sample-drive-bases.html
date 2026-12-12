@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>LRQ 00 Reference - Sample Drive Bases v1.12</title>
+<title>LRQ 00 Reference - Sample Drive Bases v1.13</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: two-step workbench — step 1 top view, step 2 side view; controls, scale drawing, readouts, notes */
@@ -109,9 +109,9 @@ button.fix{border-color:var(--accent);color:var(--accent);font-weight:500}
 
 <div class="wrap">
 <header>
-  <div class="code">LRQ 00 · REFERENCE · v1.12</div>
+  <div class="code">LRQ 00 · REFERENCE · v1.13</div>
   <h1>Sample drive bases</h1>
-  <p>Work through the steps on the right. The page starts blank; each part appears in the drawing when you choose it, and the drawing keeps the whole robot. Step 1: lay out the drive base. Step 2: set casters, deck, and motor mount. Step 3: add the front sensors. Step 4: add a second level and place the battery, switch, and regulators. Step 5: place the Teensy, motor drivers, IMU, mux, and color sensors. Step 6: check tipping and drive-wheel grip on a 25° ramp. Switch between top and side views at any time. Drawn to scale with Pololu 25D gearmotors.</p>
+  <p>Work through the steps on the right. The page starts blank; each part appears in the drawing when you choose it, and the drawing keeps the whole robot. Step 1: lay out the drive base. Step 2: set casters, deck, and motor mount. Step 3: add the front sensors. Step 4: add a second level and place the battery, switch, and regulators. Step 5: place the Teensy, motor drivers, IMU, mux, and color sensors. Step 6: check tipping and drive-wheel grip on a 25° ramp. Switch between top and side views at any time. Drawn to scale with Pololu 25D or 20D gearmotors.</p>
 </header>
 
 <div class="work">
@@ -164,7 +164,8 @@ button.fix{border-color:var(--accent);color:var(--accent);font-weight:500}
   <div class="sub">2 · Deck</div>
   <div class="row" id="g-deck"><span class="l">Deck thickness</span></div>
   <div class="row" id="g-mat"><span class="l">Deck material</span></div>
-  <div class="sub">3 · Motor mount</div>
+  <div class="sub">3 · Motor and mount</div>
+  <div class="row" id="g-motor"><span class="l">Motor</span></div>
   <div class="row" id="g-mount"><span class="l">Motor mount</span></div>
   <div class="row" id="g-pos"><span class="l">Mount position</span></div>
   <div class="row" id="g-adj"><span class="l" id="adj-l">Shim under bracket</span><input type="range" id="adj" min="0" max="20" step="1" value="0" oninput="st.adj=+this.value;rev.drive=true;draw()" aria-label="Mount adjustment in millimetres"><span class="val" id="adjv">0 mm</span></div>
@@ -283,17 +284,17 @@ button.fix{border-color:var(--accent);color:var(--accent);font-weight:500}
 <div class="notes">
   <h2>What the drawings are based on</h2>
   <ul>
-    <li>Motor: Pololu #4805, 47:1 25D×67L mm HP 6V with 48 CPR encoder; 12.5 mm output shaft (Pololu product page).</li>
+    <li>Motor: 25D is Pololu #4805, 47:1 25D×67L mm HP 6V with 48 CPR encoder; 12.5 mm output shaft (Pololu product page). 20D is Pololu #3701, 31:1 20D×41L mm 6V CB: 20 × 43.2 mm body, 18 mm output shaft, 44 g, no encoder (Pololu product page and specs). The 20D is the one in stock; its encoder version is a different part.</li>
     <li>Wheel diameters 60, 70, 80, and 90 mm are the Pololu wheel sizes that fit the 4 mm hub. 70 mm is the Components reference pick; the others change speed and ground clearance, so rerun the Drive Chain Calculator.</li>
     <li>Wheel and track widths (≈8, 15, 25, 20 mm) are example sizes, not chosen parts.</li>
     <li>Wheel type: mecanum wheels are drawn 37.5 mm wide (DJ, Session 05) with rollers at 45° in an X pattern seen from above (check the wheel maker's mounting guide; swapping left- and right-hand wheels stops sideways driving); each needs its own motor, so the page asks for 4WD with 4 motors. Omni wheels are drawn ≈25 mm wide as an example, with rollers across the wheel. Neither is a chosen part yet. Mecanum and omni weights for the center of balance are rough estimates scaled from the 70 × 8 mm wheel.</li>
-    <li>Back to back: both motors on one centerline. Staggered: one motor shifted forward, one back, so the body can be narrower. The two wheels then sit out of line: about 27 mm with the Pololu bracket, about 33 mm with a printed cradle.</li>
+    <li>Back to back: both motors on one centerline. Staggered: one motor shifted forward, one back, so the body can be narrower. The two wheels then sit out of line by the mount's width plus 2 mm: about 27 mm with the Pololu bracket, about 46 mm with the printed 25D mount, about 37 mm with the printed 20D mount.</li>
     <li>Axle position applies to 2WD with wheels. The Session 02 ramp test slipped with front drive because weight shifted off the drive wheels.</li>
     <li>Octagon: a square with the four corners cut off; the corner cut slider sets how much (0 to 30 mm). D-shape: a rounded nose and a square back. Tapered nose: the body narrows ahead of the wheels and motors to a nose at least 68 mm wide, so the line sensor still fits. Each shape's cut, rounding, or taper stops short of the motors and inside wheels; the page says when that limits it. These shapes use the rectangle's length, except the octagon, which uses the square's.</li>
     <li>Spin circle: the area swept turning in place, compared to one 30 × 30 cm tile (rule 3.1.2).</li>
     <li>Ball casters (Pololu dimension drawings): ⅜″ #950/951 is 10.1 mm tall, ½″ #952/953 is 13.5 mm, ¾″ metal #955 is 20.9 mm, measured from the mounting face to the bottom of the ball. The ¾″ comes with 1/16″ and 1/8″ spacers, giving about 22.5, 24.1, or 25.7 mm. The smaller casters also ship with spacers, but Pololu does not list their sizes, so they are not offered here.</li>
     <li>Pololu bracket #2676 (Pololu dimension diagram): 2 mm aluminum, foot 52 × 21.7 mm, upright 27 mm, shaft center 14.5 mm from the mounting face. It bolts to the top or bottom of the deck only. A shim under the foot moves the motor away from the deck.</li>
-    <li>3D-printed cradle: ≈3 mm wall is a placeholder; students design their own. It can sit on top, underneath, or through a slot in the deck at any depth.</li>
+    <li>Printed motor mounts (the class STL files): 25D mount, shaft center 14.3 mm from the deck face, flange 43.6 mm front to back, 28.6 mm tall, deck holes 30 × 40 mm; 20D mount v1.2, shaft center 11.5 mm, flange 35.0 mm, 23.0 mm tall, deck holes 24.1 × 40 mm. Both are 58.8 mm along the shaft with a 3 mm face plate. They bolt to the top or bottom of the deck; a shim moves the motor away from the deck. The 20D motor uses the printed mount only.</li>
     <li>Level (2WD): the deck underside has to sit at caster height at the casters and at the drive axle. The page compares the two and shows the gap.</li>
     <li>Ramp angles are geometry estimates from the drawing, measured from the wheel and caster contact points to the deck edge or the lowest part of the belly (conservative). Ramps can be up to 25° (rule 3.7). Approach is the front, departure is the rear, and break-over is the belly between contact points.</li>
     <li>QTRX-MD-08A, Pololu #4448: 61.0 × 20.0 × 3.0 mm, 8 sensors at 8 mm pitch; best sensing distance 10 mm, high-reflectance objects detectable to about 40 mm (Pololu product page). The black line is 1 to 2 cm wide (rule 3.3.1). Below 10 mm the board sits under the speed-bump height, so students must choose a height and a way past bumps.</li>
@@ -301,7 +302,7 @@ button.fix{border-color:var(--accent);color:var(--accent);font-weight:500}
     <li>VL53L8CX carrier, Pololu #3419: 13 × 23 × 3 mm, 45° horizontal and vertical field of view, 20 mm to 4 m (Pololu product page). Drawn centered on the front edge, facing forward, 23 mm side across.</li>
     <li>VL53L4CD: 18° field of view (ST). The board is not chosen yet; it is drawn at the size of Pololu carrier #3692 (12.7 × 17.8 × 2.2 mm) as an example. Side spots are drawn 30 mm behind the front edge.</li>
     <li>Step 3 checks are footprint checks from above plus the heights shown. Wires, headers, and sensor mounts are not drawn.</li>
-    <li>Center of balance (⊕) is the weighted average of the parts drawn so far: motor #4805 101 g (Pololu), 70 × 8 mm wheel 14.2 g with tire (Pololu, 0.5 oz), hub #1081 3.2 g, bracket #2676 8.5 g, casters #955 29.8 g, #952 2.0 g, #950 0.85 g (Pololu, 1.05/0.07/0.03 oz), QTRX-MD-08A 3.1 g, OpenMV RT1062 20 g, VL53L8CX carrier 0.7 g, VL53L4CD carrier 0.5 g. Estimates: other wheel sizes scaled from the 70 × 8 mm wheel by diameter squared and width; printed cradle 10 g; deck densities acrylic 1.19 and 3D-printed 0.75 g/cm³ (typical values; a print depends on its infill). Each part counts at its own center. The battery, Teensy, motor drivers, and regulators are not placed yet, so the point will move when steps 4 and 5 add them.</li>
+    <li>Center of balance (⊕) is the weighted average of the parts drawn so far: motor #4805 101 g (Pololu), 70 × 8 mm wheel 14.2 g with tire (Pololu, 0.5 oz), hub #1081 3.2 g, bracket #2676 8.5 g, motor #3701 44 g, casters #955 29.8 g, #952 2.0 g, #950 0.85 g (Pololu, 1.05/0.07/0.03 oz), QTRX-MD-08A 3.1 g, OpenMV RT1062 20 g, VL53L8CX carrier 0.7 g, VL53L4CD carrier 0.5 g. Estimates: other wheel sizes scaled from the 70 × 8 mm wheel by diameter squared and width; printed mounts 15.7 g (25D) and 9.7 g (20D) from the STL volume at solid PLA (1.24 g/cm³), so a print with infill weighs less; deck densities acrylic 1.19 and 3D-printed 0.75 g/cm³ (typical values; a print depends on its infill). Each part counts at its own center. The battery, Teensy, motor drivers, and regulators are not placed yet, so the point will move when steps 4 and 5 add them.</li>
     <li>Step 4: the second level has the same outline and wheel cutouts as the base deck, with four standoffs. Spacing is the gap from the top of the base deck to the underside of the second level; Fit spacing sets it 5 mm above the tallest thing on the base deck (motor mounts, battery, regulators). Battery size and weight are an example until a pack is chosen (Components reference, open item); enter the real pack's numbers. D36V50F5: 25.4 × 25.4 × 9.5 mm, 7.0 g; D24V7F3: 8.6 × 13.7 × 4.1 mm, 0.5 g (Pololu). The 20 mm panel switch is drawn as a 20 mm block standing on the deck edge; its depth and weight are not published, so it adds no weight. Fuse holder and wires are not drawn. Standoff weight is not counted.</li>
     <li>Control panel: an upright 3 mm plate on the back edge, in the deck material, with a handle across the top (10 mm wide bar). It holds the 20 mm power switch, the start toggle (6 or 12 mm hole; the switch is not chosen yet), a micro-USB panel port (12 mm hole, example size), the OLED, and optional test jacks (8 mm holes, 19 mm apart, example size). OLED: Pololu #3761, 128 × 64, 1.3″, 35.6 × 33.5 × 3.8 mm, 5.5 g, 3.3 V logic, four M3 holes. Fit panel grows the panel to hold its parts with 6 mm margins. Weights of the switches, port, and jacks are not counted.</li>
     <li>Step 5: Teensy 4.1 on the OONO D-1395P carrier is drawn at an example 85 × 55 × 20 mm, 30 g, because CZH-Labs does not publish the board size (Components reference open item); enter measured numbers. VNH5019 #1451: 38.1 × 27.9 × 7.6 mm, 6.5 g (Pololu). BNO085 #4754: 25.6 × 22.7 × 4.6 mm (Adafruit); weight drawn as 3 g, an estimate. I²C mux drawn as Adafruit #5626, 40.6 × 20.2 × 4.8 mm (Adafruit); weight 4 g, an estimate; the class has not chosen a mux board. AS7341 #4698: Adafruit does not list the board size; drawn at an example 25.4 × 17.8 × 4.6 mm and 2 g, facing down. "Next to each motor" puts each driver just ahead of a front motor or behind a rear one, so the motor leads stay short.</li>
@@ -329,13 +330,17 @@ caster:[['c38','⅜″ · 10.1 mm'],['c12','½″ · 13.5 mm'],['c34','¾″ · 
 spacer:[['none','None'],['s16','1/16″'],['s8','1/8″'],['both','Both']],
 deck:[[3,'3 mm'],[4.5,'4.5 mm'],[6,'6 mm']],
 mat:[['acrylic','Acrylic'],['pla','3D-printed']],
-mount:[['pololu','Pololu bracket #2676'],['print','3D-printed cradle']],
-pos:[['above','Above deck'],['below','Below deck'],['between','In between']]};
+motor:[['m25','25D · #4805'],['m20','20D · #3701']],
+mount:[['pololu','Pololu bracket #2676'],['print','Printed motor mount']],
+pos:[['above','Above deck'],['below','Below deck']]};
 const st={drive:'2wd',shape:'square',place:'outside',wtype:'std',wheel:'thin',dia:70,arr:'b2b',axle:'center',wb:100,cut:20,spin:false,
-caster:'c34',spacer:'none',deck:3,mat:'acrylic',mount:'pololu',pos:'above',adj:0};
+caster:'c34',spacer:'none',deck:3,mat:'acrylic',motor:'m25',mount:'pololu',pos:'above',adj:0};
 const WW={thin:8,medium:15,wide:25,track:20};
+const MOTOR={m25:{n:'25D',lab:'25D motor, 25 × 67 mm',r:12.5,L:67,sh:12.5,g:101,pb:14.3,pw:21.8,ph:28.6,pg:15.7},
+m20:{n:'20D',lab:'20D motor, 20 × 43.2 mm',r:10,L:43.2,sh:18,g:44,pb:11.5,pw:17.5,ph:23,pg:9.7}};
+const PML=55.8;
 const rev={body:false,drive:false,qtr:false,cam:false,tof:false};
-const LAYER={shape:'body',deck:'body',mat:'body',drive:'drive',place:'drive',wtype:'drive',wheel:'drive',dia:'drive',arr:'drive',axle:'drive',caster:'drive',spacer:'drive',mount:'drive',pos:'drive'};
+const LAYER={shape:'body',deck:'body',mat:'body',drive:'drive',place:'drive',wtype:'drive',wheel:'drive',dia:'drive',arr:'drive',axle:'drive',caster:'drive',spacer:'drive',motor:'drive',mount:'drive',pos:'drive'};
 const SAMPLES=[['Classic square',{drive:'2wd',shape:'square',place:'outside',wtype:'std',wheel:'thin',axle:'center',arr:'b2b',dia:70}],
 ['XRP-style U',{drive:'2wd',shape:'u',place:'wells',wtype:'std',wheel:'medium',axle:'center',arr:'b2b',dia:70}],
 ['4WD box',{drive:'4wd4',shape:'rect',place:'inside',wtype:'std',wheel:'medium',arr:'b2b',dia:70,wb:100}],
@@ -344,9 +349,9 @@ const SAMPLES=[['Classic square',{drive:'2wd',shape:'square',place:'outside',wty
 ['Narrow staggered',{drive:'2wd',shape:'square',place:'inside',wtype:'std',wheel:'wide',axle:'rear',arr:'stag',dia:80}]];
 SAMPLES.forEach(([t,p],i)=>{const b=document.createElement('button');b.textContent=t;b.dataset.sample=i;b.onclick=()=>preset(p);document.getElementById('g-samples').appendChild(b)});
 for(const k in opts){const g=document.getElementById('g-'+k);opts[k].forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.dataset.k=k;b.dataset.v=String(v);
- b.onclick=()=>{st[k]=v;rev[LAYER[k]]=true;if(k==='deck')document.getElementById('deckc').value=v;if(k==='pos'||k==='mount')st.adj=0;draw()};g.appendChild(b)})}
+ b.onclick=()=>{st[k]=v;rev[LAYER[k]]=true;if(k==='deck')document.getElementById('deckc').value=v;if(k==='pos'||k==='mount'||k==='motor')st.adj=0;draw()};g.appendChild(b)})}
 const addHint=(row,id)=>{const s=document.createElement('span');s.className='hint';s.id=id;document.getElementById(row).appendChild(s)};
-addHint('g-axle','axle-hint');addHint('g-shape','shape-hint');addHint('g-wtype','wtype-hint');addHint('g-wheel','wheel-hint');addHint('g-spacer','spacer-hint');addHint('g-pos','pos-hint');
+addHint('g-axle','axle-hint');addHint('g-shape','shape-hint');addHint('g-wtype','wtype-hint');addHint('g-wheel','wheel-hint');addHint('g-spacer','spacer-hint');addHint('g-pos','pos-hint');addHint('g-mount','mount-hint');
 document.getElementById('g-deck').insertAdjacentHTML('beforeend','<label class="hint" for="deckc">Custom</label><input type="number" id="deckc" min="1" max="12" step="0.5" value="3"><span class="hint">mm</span>');
 document.getElementById('deckc').addEventListener('input',e=>{const v=parseFloat(e.target.value);if(v>=1&&v<=12){st.deck=v;rev.body=true;draw()}});
 document.getElementById('g-adj').insertAdjacentHTML('beforeend','<button id="levelbtn">Make level</button>');
@@ -363,7 +368,7 @@ const tile=(k,v,c)=>`<div class="tile"><div class="k">${k}</div><div class="v"${
 const r1=x=>Math.round(x*10)/10;
 let G={},FIX={};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fix]');if(!b||!FIX[b.dataset.fix])return;const f=FIX[b.dataset.fix];if(f.caster){st.caster=f.caster;st.spacer=f.spacer}st.adj=f.adj;rev.drive=true;draw()});
-const base=()=>st.mount==='print'?15.5:14.5;
+const base=()=>st.mount==='print'?MOTOR[st.motor].pb:14.5;
 function mountOffset(){const T=st.deck,a=st.adj;
  if(st.pos==='above')return T+base()+a;
  if(st.pos==='below')return -base()-a;
@@ -386,13 +391,15 @@ document.getElementById('g-wtype').classList.toggle('dim',trk);
 document.getElementById('wtype-hint').textContent=trk?'Wheels only, not tracks':'';
 document.getElementById('wheel-hint').textContent=!trk&&wt!=='std'?(wt==='mec'?'Mecanum is 37.5 mm wide; Track still works.':'Omni is drawn ≈25 mm wide (example); Track still works.'):'';
 const drv=trk?'trk':st.drive,four=drv==='4wd4'||drv==='4wd2';
-const p3=st.mount==='print';
-if(!p3&&st.pos==='between'){st.pos='above';st.adj=0}
-document.querySelectorAll('button[data-k=pos]').forEach(b=>{if(b.dataset.v==='between'){b.classList.toggle('on',RD&&st.pos==='between');b.style.opacity=p3?'':'0.45'}});
-document.getElementById('pos-hint').textContent=p3?'':'In between: 3D-printed cradle only';
+if(st.motor==='m20'&&st.mount!=='print'){st.mount='print';st.adj=0}
+if(st.pos==='between'){st.pos='above';st.adj=0}
+const MO=MOTOR[st.motor],p3=st.mount==='print';
+document.querySelectorAll('button[data-k=mount]').forEach(b=>{if(b.dataset.v==='pololu')b.style.opacity=st.motor==='m20'?'0.45':''});
+document.getElementById('mount-hint').textContent=st.motor==='m20'?'20D: printed mount only':'';
+document.getElementById('pos-hint').textContent='';
 const adjEl=document.getElementById('adj');
 if(st.pos==='between'){adjEl.min=-9;adjEl.max=9;document.getElementById('adj-l').textContent='Deck depth'}
-else{adjEl.min=0;adjEl.max=20;document.getElementById('adj-l').textContent=p3?(st.pos==='above'?'Extra cradle lift':'Extra cradle drop'):'Shim under bracket'}
+else{adjEl.min=0;adjEl.max=20;document.getElementById('adj-l').textContent=p3?'Shim under mount':'Shim under bracket'}
 st.adj=Math.max(+adjEl.min,Math.min(+adjEl.max,st.adj));adjEl.value=st.adj;
 document.getElementById('adjv').textContent=(st.pos==='between'&&st.adj>0?'+':'')+st.adj+' mm';
 document.getElementById('g-axle').classList.toggle('dim',drv!=='2wd');
@@ -400,7 +407,7 @@ document.getElementById('axle-hint').textContent=drv==='2wd'?'':'2WD with wheels
 document.getElementById('g-wb').classList.toggle('dim',!four);
 document.getElementById('wb-hint').textContent=four?'':'4WD only';
 document.getElementById('g-dia').classList.toggle('dim',trk);
-const D=trk?null:st.dia,hR=trk?0:D/2,stag=st.arr==='stag',OF=p3?16.5:13.5;
+const D=trk?null:st.dia,hR=trk?0:D/2,stag=st.arr==='stag',OF=p3?MO.pw+1:13.5;
 const svg=document.getElementById('v'),out=document.getElementById('out1'),warn=document.getElementById('roundwarn');
 const sv=document.getElementById('side'),out2=document.getElementById('out2'),stat=document.getElementById('status');
 const hasCaster=drv==='2wd';
@@ -422,7 +429,7 @@ if(RB&&RD&&st.shape==='round'&&four){
  G={bad:'Fix the top view first: round does not work with 4WD.'};draw3();return}
 warn.hidden=true;
 document.getElementById('mecwarn').hidden=!(RD&&wt==='mec'&&drv!=='4wd4');
-const wf=(stag?40:68)+(p3&&!stag?3:0),wi=wf+(p3?4:3),wo=wi+w;
+const wf=stag?40:Math.max(MO.L,p3?PML:0)+1,wi=wf+(p3?4:3),wo=wi+w;
 let hw=st.place==='outside'?wf+(p3?3:0):st.place==='wells'?wo+3:wo+8;
 let L=['rect','d','taper'].includes(st.shape)?Math.min(2*hw+50,240):2*hw;
 const extra=stag?2*OF:0;
@@ -442,9 +449,9 @@ const wheels=[];
 if(trk)[1,-1].forEach(s=>wheels.push({s,y0:-70,y1:70,yc:0}));
 else{const wa=four?[-A,A]:[a2];
  wa.forEach(a=>[1,-1].forEach(s=>{const driven=motorAxles.includes(a);const yc=a+(driven?sOff(s):0);wheels.push({s,y0:yc-hR,y1:yc+hR,yc})}))}
-let ymin=Math.min(...motors.map(m=>m.y-12.5),...wheels.map(q=>q.y0));
+let ymin=Math.min(...motors.map(m=>m.y-MO.r),...wheels.map(q=>q.y0));
 let body,nw=0,nd=0,poly=null,shapeNote='',cutUsed=0;
-{const inP=[];motors.forEach(({y})=>inP.push([y-12.5,y+12.5]));if(st.place!=='outside')wheels.forEach(q=>inP.push([q.y0-4,q.y1+4]));
+{const inP=[];motors.forEach(({y})=>inP.push([y-MO.r,y+MO.r]));if(st.place!=='outside')wheels.forEach(q=>inP.push([q.y0-4,q.y1+4]));
  const yMinP=Math.min(...inP.map(a=>a[0])),yMaxP=Math.max(...inP.map(a=>a[1])),fS=yMinP+L/2-4,rS=L/2-yMaxP-4;
  if(st.shape==='oct'){cutUsed=Math.max(0,Math.min(st.cut,fS,rS,hw*0.6));const c=cutUsed;
   poly=[[-hw+c,-L/2],[hw-c,-L/2],[hw,-L/2+c],[hw,L/2-c],[hw-c,L/2],[-hw+c,L/2],[-hw,L/2-c],[-hw,-L/2+c]];
@@ -470,10 +477,10 @@ if(ANY&&st.spin)h+=R(-150,cy-150,150,cy+150,'fill="none" stroke="var(--line)" st
 if(ANY)[-112.5,112.5].forEach(x=>h+=`<line x1="${X(x)}" y1="12" x2="${X(x)}" y2="478" stroke="var(--limit)" stroke-width="1" stroke-dasharray="6 4"/>`);
 if(RB)h+=`<g fill="var(--body)" stroke="var(--body-line)" stroke-width="1" mask="url(#mk)">${body}</g>`;
 if(cuts)h+=`<g clip-path="url(#cp)" fill="none" stroke="var(--body-line)" stroke-width="1">${cuts}</g>`;
-let m='';motors.forEach(({s,y})=>{m+=R(s*(wf-67),y-12.5,s*wf,y+12.5,'rx="2"');m+=R(s*wf,y-2,s*(wf+12.5),y+2)});
+let m='';motors.forEach(({s,y})=>{m+=R(s*(wf-MO.L),y-MO.r,s*wf,y+MO.r,'rx="2"');m+=R(s*wf,y-2,s*(wf+MO.sh),y+2)});
 if(RD)h+=`<g fill="var(--motor)" stroke="var(--motor-line)" stroke-width="0.6">${m}</g>`;
 let mt='';
-if(p3)motors.forEach(({s,y})=>mt+=R(s*(wf-70),y-15.5,s*(wf+3),y+15.5,'rx="3"'));
+if(p3)motors.forEach(({s,y})=>mt+=R(s*(wf-PML),y-MO.pw,s*(wf+3),y+MO.pw,'rx="3"'));
 else motors.forEach(({s,y})=>{mt+=R(s*(wf-52),y-10.85,s*wf,y+10.85);mt+=R(s*wf,y-12.5,s*(wf+2),y+12.5)});
 if(RD)h+=`<g fill="none" stroke="var(--body-line)" stroke-width="1" stroke-dasharray="3 2">${mt}</g>`;
 if(RD&&drv==='4wd2'){let ax2='';[1,-1].forEach(s=>ax2+=R(s*(wi-18),-A-2,s*wi,-A+2));h+=`<g fill="var(--body-line)">${ax2}</g>`}
@@ -495,16 +502,16 @@ if(hasCaster){const e=L/2-cs.f/2-6,am=st.shape==='u'?(nw+hw)/2:0;
 let SR=0;
 if(st.shape==='round')SR=hw+Math.abs(cy);else if(poly)SR=Math.max(...poly.map(([x,y])=>Math.hypot(x,y-cy)));else SR=Math.hypot(hw,L/2+Math.abs(cy));
 wheels.forEach(q=>SR=Math.max(SR,Math.hypot(wo,Math.max(Math.abs(q.y0-cy),Math.abs(q.y1-cy)))));
-motors.forEach(({y})=>SR=Math.max(SR,Math.hypot(wf+12.5,Math.abs(y-cy)+12.5)));
+motors.forEach(({y})=>SR=Math.max(SR,Math.hypot(wf+MO.sh,Math.abs(y-cy)+MO.r)));
 if(ANY&&st.spin)h+=`<circle cx="${X(0)}" cy="${Y(cy)}" r="${SR*S}" fill="none" stroke="var(--spin)" stroke-width="1.5" stroke-dasharray="3 4"/><circle cx="${X(0)}" cy="${Y(cy)}" r="3" fill="var(--spin)"/>`;
 const hBase=h;
 if(RB){if(st.shape==='oct')document.getElementById('cut-hint').textContent=shapeNote;else document.getElementById('shape-hint').textContent=shapeNote}
 const lx=500;
-const lg=[];if(RD)lg.push(['var(--motor)','var(--motor-line)','25D motor, 25 × 67 mm'],['var(--wheel)','var(--wheel-line)',trk?'Track':`${wt==='mec'?'Mecanum':wt==='omni'?'Omni':'Wheel'}, ${D} mm dia.`]);if(RB)lg.push(['var(--body)','var(--body-line)','Body / chassis']);
+const lg=[];if(RD)lg.push(['var(--motor)','var(--motor-line)',MO.lab],['var(--wheel)','var(--wheel-line)',trk?'Track':`${wt==='mec'?'Mecanum':wt==='omni'?'Omni':'Wheel'}, ${D} mm dia.`]);if(RB)lg.push(['var(--body)','var(--body-line)','Body / chassis']);
 if(RD&&hasCaster)lg.push(['var(--caster)','var(--caster-line)',`Ball caster, ${cs.n}`]);
 let ly=40;lg.forEach(([f,s,t])=>{h+=`<rect x="${lx}" y="${ly-8}" width="16" height="16" rx="3" fill="${f}" stroke="${s}" stroke-width="0.6"/><text x="${lx+24}" y="${ly}" dominant-baseline="central">${t}</text>`;ly+=26});
 const line=(c,dash,t,wid)=>{h+=`<line x1="${lx}" y1="${ly}" x2="${lx+16}" y2="${ly}" stroke="${c}" stroke-width="${wid}" stroke-dasharray="${dash}"/><text x="${lx+24}" y="${ly}" dominant-baseline="central">${t}</text>`;ly+=26};
-if(RD)line('var(--body-line)','3 2',p3?'Printed cradle':'Bracket #2676',1);
+if(RD)line('var(--body-line)','3 2',p3?`Printed ${MO.n} mount`:'Bracket #2676',1);
 if(RD&&drv==='4wd2')line('var(--belt)','5 3','Belt or gear train',2);
 if(ANY)line('var(--limit)','4 3','225 mm width limit',1);
 if(ANY&&st.spin)line('var(--spin)','3 4','Spin circle',1.5);
@@ -520,7 +527,7 @@ if(trk){sv.innerHTML=`<text x="340" y="150" text-anchor="middle">Side view needs
 const T=st.deck,o=mountOffset();
 const dBot=hR-o,dTop=dBot+T;
 let mBot,mTop;
-if(p3){mBot=st.pos==='above'?dTop:hR-15.5;mTop=st.pos==='below'?dBot:hR+15.5}
+if(p3){mBot=st.pos==='above'?dTop:hR-(MO.ph-MO.pb);mTop=st.pos==='below'?dBot:hR+(MO.ph-MO.pb)}
 else if(st.pos==='above'){mBot=dTop;mTop=hR+12.5}
 else{mTop=dBot;mBot=hR-12.5}
 const low=Math.min(dBot,st.pos==='above'?Infinity:mBot);
@@ -543,11 +550,11 @@ if(ANY)g+=`<line x1="20" y1="${Z2(0)}" x2="660" y2="${Z2(0)}" stroke="var(--fg)"
 if(RB)g+=`<g fill="var(--body)" stroke="var(--body-line)" stroke-width="1">${RR(-L/2,dBot,L/2,dTop)}</g>`;
 let mm='';
 if(RD)nearM.forEach(({y})=>{
- if(p3)mm+=RR(y-15.5,mBot,y+15.5,mTop,'rx="3"');
+ if(p3){const up=st.pos==='above',fb=up?dTop+st.adj:dBot-st.adj;if(st.adj)mm+=RR(y-MO.pw,up?dTop:fb,y+MO.pw,up?fb:dBot);mm+=RR(y-MO.pw,fb,y+MO.pw,up?fb+MO.ph:fb-MO.ph,'rx="3"')}
  else if(st.pos==='above'){const fb=dTop+st.adj;if(st.adj)mm+=RR(y-10.85,dTop,y+10.85,fb);mm+=RR(y-12.5,fb,y+12.5,fb+27,'rx="10"')}
  else{const ft=dBot-st.adj;if(st.adj)mm+=RR(y-10.85,ft,y+10.85,dBot);mm+=RR(y-12.5,ft-27,y+12.5,ft,'rx="10"')}});
 g+=`<g fill="none" stroke="var(--body-line)" stroke-width="1" stroke-dasharray="3 2">${mm}</g>`;
-if(RD)g+=`<g fill="var(--motor)" stroke="var(--motor-line)" stroke-width="0.8">${nearM.map(({y})=>`<circle cx="${X2(y)}" cy="${Z2(hR)}" r="${12.5*S2}"/>`).join('')}</g>`;
+if(RD)g+=`<g fill="var(--motor)" stroke="var(--motor-line)" stroke-width="0.8">${nearM.map(({y})=>`<circle cx="${X2(y)}" cy="${Z2(hR)}" r="${MO.r*S2}"/>`).join('')}</g>`;
 if(RD)g+=`<g fill="var(--wheel)" fill-opacity="0.25" stroke="var(--wheel-line)" stroke-width="1.2">${nearW.map(q=>`<circle cx="${X2(q.yc)}" cy="${Z2(hR)}" r="${hR*S2}"/>`).join('')}</g>`;
 if(RD)g+=`<g fill="var(--wheel-line)">${nearW.map(q=>`<circle cx="${X2(q.yc)}" cy="${Z2(hR)}" r="2.5"/>`).join('')}</g>`;
 if(RD&&hasCaster){let cg='';const sp=Hc-cs.h;
@@ -584,7 +591,7 @@ G.levelHtml=RB&&RD&&hasCaster&&Math.abs(gap)>=0.5?sHtml:'';
 const okA=a=>a>=25?'var(--ok)':'var(--bad)';
 out2.innerHTML=!(RB&&RD)?'':tile('Lowest point ≈',r1(low)+' mm',low>10?'var(--ok)':'var(--bad)')+tile('Deck underside ≈',r1(dBot)+' mm')+tile('Height left ≈',Math.round(225-stackTop)+' mm')
  +tile('Approach ≈',appr>=89?'no overhang':Math.round(appr)+'°',okA(appr))+tile('Departure ≈',dep>=89?'no overhang':Math.round(dep)+'°',okA(dep))+tile('Break-over ≈',brk>=179?'n/a':Math.round(brk)+'°',okA(brk));
-Object.assign(G,{bad:null,wtypeNote:wt==='mec'?'Mecanum rollers do not grip like a plain tire; the grip number assumes rubber tires, so test on a ramp.':wt==='omni'?'Omni rollers spin sideways freely; the grip number assumes rubber tires, so test on a ramp, including at an angle.':null,rb:RB,rd:RD,w,mBot,mTop,bodySvg:body,leg1,nw,poly,L,hw,wi,wo,wf,wheels,motors,casters,cs,dBot,dTop,hR,D,cy,SR,W,stackTop,hBase,gBase:g,shape:st.shape,nd});
+Object.assign(G,{bad:null,wtypeNote:wt==='mec'?'Mecanum rollers do not grip like a plain tire; the grip number assumes rubber tires, so test on a ramp.':wt==='omni'?'Omni rollers spin sideways freely; the grip number assumes rubber tires, so test on a ramp, including at an angle.':null,rb:RB,rd:RD,w,mo:MO,mBot,mTop,bodySvg:body,leg1,nw,poly,L,hw,wi,wo,wf,wheels,motors,casters,cs,dBot,dTop,hR,D,cy,SR,W,stackTop,hBase,gBase:g,shape:st.shape,nd});
 draw3();
 }
 /* ---------- step 3: front sensors ---------- */
@@ -644,7 +651,7 @@ const qUnder=qy1>Fc+0.5;
 if(RQ&&qz0>40)bad.push('The QTR is higher than Pololu’s 40 mm maximum sensing distance.');
 if(RQ&&qUnder&&qz1>g.dBot+0.05)bad.push(`The QTR top would be ${r1(qz1-g.dBot)} mm above the deck underside. Lower it, cut a slot, or move it ahead of the deck.`);
 if(RQ&&G.rd&&g.casters.some(([x,y])=>{const nx=Math.max(-qx,Math.min(qx,x)),ny=Math.max(qy0,Math.min(qy1,y));return Math.hypot(x-nx,y-ny)<g.cs.f/2}))bad.push('The QTR overlaps a caster. Move it forward or back.');
-if(RQ&&G.rd&&st.pos!=='above'&&g.motors.some(({s,y})=>{const a=s*(g.wf-67),b=s*(g.wf+12.5);return Math.min(a,b)<qx&&Math.max(a,b)>-qx&&y-12.5<qy1&&y+12.5>qy0}))bad.push('The QTR overlaps a motor mounted under the deck.');
+if(RQ&&G.rd&&st.pos!=='above'&&g.motors.some(({s,y})=>{const a=s*(g.wf-g.mo.L),b=s*(g.wf+g.mo.sh);return Math.min(a,b)<qx&&Math.max(a,b)>-qx&&y-g.mo.r<qy1&&y+g.mo.r>qy0}))bad.push('The QTR overlaps a motor mounted under the deck.');
 if(RQ&&qz0<10)watch.push(`The QTR face is ${r1(qz0)} mm off the floor, below the 10 mm speed-bump height, so a bump can hit it before the wheels climb.`);
 const qAhead=g.cy-qyc;
 /* camera */
@@ -695,13 +702,13 @@ const s5=st5,R5={tee:rev.tee,drv:rev.drv,imu:rev.imu,mux:rev.mux,col:rev.col};
 const sp5=(k)=>{const p=SPOT[k];return[p[0]*g.hw,p[1]*g.L/2]};
 if(R5.tee){const c=sp5(s5.ts),wd=s5.tor==='len'?[s5.tw,s5.tl]:[s5.tl,s5.tw];items.push({...bx4('Teensy carrier','ctl',c[0],c[1],wd[0],wd[1],whereZ(s5.tw5,s5.th),s5.tm),step:5})}
 if(R5.drv&&G.rd){const n=g.motors.length,DW=38.1,DD=27.9,DH=7.6;
- if(s5.dl==='near')g.motors.forEach(({s,y},i)=>{const fwd=y<=g.cy+0.5?-1:1;items.push({...bx4(`motor driver ${i+1}`,'ctl',s*(g.wf-34),y+fwd*(12.5+DD/2+2),DW,DD,whereZ(s5.dw,DH),6.5),step:5})});
+ if(s5.dl==='near')g.motors.forEach(({s,y},i)=>{const fwd=y<=g.cy+0.5?-1:1;items.push({...bx4(`motor driver ${i+1}`,'ctl',s*(g.wf-34),y+fwd*(g.mo.r+DD/2+2),DW,DD,whereZ(s5.dw,DH),6.5),step:5})});
  else{const c=sp5(s5.ds),tot=n*DD+(n-1)*3;for(let i=0;i<n;i++)items.push({...bx4(`motor driver ${i+1}`,'ctl',c[0],c[1]-tot/2+DD/2+i*(DD+3),DW,DD,whereZ(s5.dw,DH),6.5),step:5})}}
 if(R5.imu){const c=sp5(s5.is);items.push({...bx4('IMU','ctl',c[0],c[1],25.6,22.7,whereZ(s5.iw,4.6),3),step:5})}
 if(R5.mux){const c=sp5(s5.ms);items.push({...bx4('I²C mux','ctl',c[0],c[1],40.6,20.2,whereZ(s5.mw,4.8),4),step:5})}
 if(R5.col)[-1,1].forEach((sg,i)=>items.push({...bx4(`color sensor ${i===0?'left':'right'}`,'col',sg*s5.cx,F+s5.cs,25.4,17.8,[s5.ch,s5.ch+4.6],2),step:5}));
 const obs=[];
-if(G.rd){g.motors.forEach(({s,y})=>obs.push({name:'motors',x0:Math.min(s*(g.wf-67),s*(g.wf+2)),x1:Math.max(s*(g.wf-67),s*(g.wf+2)),y0:y-12.5,y1:y+12.5,z0:g.mBot,z1:g.mTop}));
+if(G.rd){g.motors.forEach(({s,y})=>obs.push({name:'motors',x0:Math.min(s*(g.wf-g.mo.L),s*(g.wf+2)),x1:Math.max(s*(g.wf-g.mo.L),s*(g.wf+2)),y0:y-g.mo.r,y1:y+g.mo.r,z0:g.mBot,z1:g.mTop}));
  g.wheels.forEach(q=>obs.push({name:'wheels',x0:Math.min(q.s*g.wi,q.s*g.wo),x1:Math.max(q.s*g.wi,q.s*g.wo),y0:q.y0,y1:q.y1,z0:0,z1:g.D}));
  g.casters.forEach(([x,y])=>obs.push({name:'casters',x0:x-g.cs.f/2,x1:x+g.cs.f/2,y0:y-g.cs.f/2,y1:y+g.cs.f/2,z0:g.dBot-G.Hc,z1:g.dBot}))}
 if(RQ)obs.push({name:'line sensor',x0:-qx,x1:qx,y0:qy0,y1:qy1,z0:qz0,z1:qz1});
@@ -772,7 +779,7 @@ if(RT)h+=`<line x1="${lx}" y1="${lyy}" x2="${lx+16}" y2="${lyy}" stroke="var(--t
 const cgSym=(x,y)=>`<g><circle cx="${x}" cy="${y}" r="8" fill="var(--panel)" stroke="var(--fg)" stroke-width="1.5"/><path d="M${x} ${y} L${x+8} ${y} A8 8 0 0 1 ${x} ${y+8} Z M${x} ${y} L${x-8} ${y} A8 8 0 0 1 ${x} ${y-8} Z" fill="var(--fg)"/></g>`;
 const pts3=[],add=(m,x,y,z)=>pts3.push([m,x,y,z]),p3m=st.mount==='print',wwd=G.w;
 const wheelM=14.2*(g.D/70)**2*(wwd/8);
-if(G.rd)g.motors.forEach(({s,y})=>{add(101,s*(g.wf-33.5),y,g.hR);add(p3m?10:8.5,s*(g.wf-26),y,g.hR)});
+if(G.rd)g.motors.forEach(({s,y})=>{add(g.mo.g,s*(g.wf-g.mo.L/2),y,g.hR);add(p3m?g.mo.pg:8.5,s*(g.wf-(p3m?PML/2:26)),y,g.hR)});
 if(G.rd)g.wheels.forEach(q=>add(wheelM+3.2,q.s*(g.wi+g.wo)/2,q.yc,g.hR));
 const CM={c38:0.85,c12:2.0,c34:29.8};
 if(G.rd)g.casters.forEach(([x,y])=>add(CM[st.caster],x,y,g.dBot-G.Hc/2));
@@ -848,7 +855,7 @@ out.innerHTML=!(RQ||RC||RT)?'':(RQ?tile('QTR height ≈',r1(qz0)+' mm',ok(qz0<=4
  r+=`<line x1="20" y1="${Z3(225)}" x2="660" y2="${Z3(225)}" stroke="var(--limit)" stroke-width="1" stroke-dasharray="4 3"/><text x="660" y="${Z3(225)+15}" text-anchor="end">225 mm height target</text>`;
  [-112.5,112.5].forEach(x=>r+=`<line x1="${X3(x)}" y1="${Z3(240)}" x2="${X3(x)}" y2="${Z3(0)}" stroke="var(--limit)" stroke-width="1" stroke-dasharray="6 4"/>`);
  if(G.rd){[1,-1].forEach(sg=>r+=RQ3(sg*g.wi,0,sg*g.wo,g.D,'rx="3" fill="var(--wheel)" stroke="var(--wheel-line)"'));
-  if(st.pos==='above')g.motors.filter(q=>q.y===g.motors[0].y).forEach(({s})=>r+=RQ3(s*(g.wf-67),g.hR-12.5,s*g.wf,g.hR+12.5,'rx="2" fill="var(--motor)" stroke="var(--motor-line)"'))}
+  if(st.pos==='above')g.motors.filter(q=>q.y===g.motors[0].y).forEach(({s})=>r+=RQ3(s*(g.wf-g.mo.L),g.hR-g.mo.r,s*g.wf,g.hR+g.mo.r,'rx="2" fill="var(--motor)" stroke="var(--motor-line)"'))}
  if(G.rb)r+=RQ3(-g.hw,g.dBot,g.hw,g.dTop,'fill="var(--body)" stroke="var(--body-line)"');
  items.forEach(a=>{if(a.kind==='pnl')return;r+=RQ3(a.x0,a.z0,a.x1,a.z1,a.kind==='lv2'?'fill="var(--body)" stroke="var(--accent)"':`rx="2" fill="var(--${a.kind})" stroke="var(--${a.kind}-line)" opacity="0.55"`)});
  if(PN){const z0=g.dTop,zt=z0+s4.ph,hw2=s4.pw/2;
@@ -896,7 +903,7 @@ persist();
 const SAVE_KEY='lrq-sample-drive-bases-v2',DEF=JSON.parse(JSON.stringify(st)),DEF3=JSON.parse(JSON.stringify(st3)),DEF4=JSON.parse(JSON.stringify(st4)),DEF5=JSON.parse(JSON.stringify(st5));
 const RANGE={wb:[80,160],adj:[-9,20],deck:[1,12],cut:[0,30]};
 let ready=false;
-function snapshot(){return{page:'LRQ Sample Drive Bases',pageVersion:'1.12',saved:new Date().toISOString(),name:document.getElementById('rname').value.trim(),step:curStep,view:curView,rev:{...rev},st:{...st},st3:{...st3},st4:{...st4},st5:{...st5}}}
+function snapshot(){return{page:'LRQ Sample Drive Bases',pageVersion:'1.13',saved:new Date().toISOString(),name:document.getElementById('rname').value.trim(),step:curStep,view:curView,rev:{...rev},st:{...st},st3:{...st3},st4:{...st4},st5:{...st5}}}
 function persist(){if(!ready)return;try{localStorage.setItem(SAVE_KEY,JSON.stringify(snapshot()))}catch(e){}}
 function applySave(o){
  if(!o||typeof o!=='object'||!o.st||!o.st3)throw new Error('not a save');
